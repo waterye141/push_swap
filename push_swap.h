@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/23 19:00:13 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/23 19:08:19 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ typedef struct	s_list
 
 typedef struct	s_stack
 {
-	int				n;
+	int32_t			n;
 	size_t			size;
 	struct s_stack	*next;
 	struct s_stack	*prev;
@@ -33,5 +33,6 @@ typedef struct	s_stack
 
 uint8_t	ft_validator(t_list *arr);
 uint8_t	ft_parser(char **av, t_list *out);
+float	ft_compute_disorder(t_stack *stack_a);
 
 #endif
