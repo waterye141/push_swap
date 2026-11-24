@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/23 18:19:19 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/24 20:28:37 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,14 +16,17 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-typedef struct s_list
+typedef struct s_context
 {
 	int32_t	*arr;
 	size_t	size;
 	size_t	capacity;
-} t_list;
+} t_context;
 
-uint8_t	validator(t_list *arr);
-uint8_t	parser(char **av, t_list *out);
+uint8_t ft_init_context(t_context* context);
+uint8_t ft_grow_context_arr(t_context *context);
+
+uint8_t	ft_validator(t_context *args);
+uint8_t	ft_parser(const char **av, int32_t ac, t_context *out);
 
 #endif
