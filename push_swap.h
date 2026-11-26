@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/26 14:12:26 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/26 15:16:58 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ typedef struct s_stack
 }					t_stack;
 
 uint8_t				ft_validator(t_context *arr);
-uint8_t				ft_parser(char **av, t_context *out);
+uint8_t				ft_parser(const char **av, int32_t ac, t_context *out);
 float				ft_compute_disorder(t_context *stack_a);
 uint8_t				ft_init_context(t_context *context);
 uint8_t				ft_grow_context_arr(t_context *context);
