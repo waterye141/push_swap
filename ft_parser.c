@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:10:53 by albaz             #+#    #+#             */
-/*   Updated: 2026/11/24 20:29:16 by albaz            ###   ########.fr       */
+/*   Updated: 2026/11/26 16:13:56 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,17 +45,19 @@ uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
 {
 	if (ac <= 1)
 		return 0;
-	int32_t i = 0;
+	int32_t i = 1;
 	while (i < ac)
 	{
-		if ((*out).size >= (*out).capacity && !ft_init_context(out))
+		if (out->size >= out->capacity && !ft_init_context(out))
 			return 0;
-		ft_atoi(av, out->arr + out->size++);
+		if (!ft_atoi(av, out->arr + out->size++))
+			return 0;
 		while (**av == ' ')
 		{
 			if ((*out).size >= (*out).capacity && !ft_init_context(out))
 				return 0;
-			ft_atoi(av, out->arr + out->size++);
+			if (!ft_atoi(av, out->arr + out->size++))
+				return 0;
 		}
 		av++;
 		i++;
