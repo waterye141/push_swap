@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/23 19:19:15 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/26 14:12:26 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,23 +16,25 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-typedef struct	s_list
+typedef struct s_context
 {
 	int32_t	*arr;
 	size_t	size;
 	size_t	capacity;
-}	t_list;
+}	t_context;
 
 typedef struct	s_stack
 {
-	int32_t			n;
+	int32_t			value;
 	size_t			size;
 	struct s_stack	*next;
 	struct s_stack	*prev;
 }	t_stack;
 
-uint8_t	ft_validator(t_list *arr);
-uint8_t	ft_parser(char **av, t_list *out);
-float	ft_compute_disorder(t_list *stack_a);
+uint8_t	ft_validator(t_context *arr);
+uint8_t	ft_parser(char **av, t_context *out);
+float	ft_compute_disorder(t_context *stack_a);
+uint8_t ft_init_context(t_context* context);
+uint8_t ft_grow_context_arr(t_context *context);
 
 #endif
