@@ -6,13 +6,13 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:32:52 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/23 19:26:26 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/26 14:36:31 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	ft_compute_disorder(t_list *stack_a)
+float	ft_compute_disorder(t_context *stack_a)
 {
 	size_t	i;
 	size_t	j;

@@ -6,13 +6,13 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:14:10 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/23 18:29:32 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/26 14:28:51 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-uint8_t	ft_validator(t_list *args)
+uint8_t	ft_validator(t_context *args)
 {
 	size_t	i;
 	size_t	j;
