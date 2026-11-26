@@ -94,5 +94,7 @@ uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
 			i++;
 		}
 	}
+	if (out->strategy == NONE)
+		out->strategy = ADAPTIVE;
 	return out->size > 0;
 }
