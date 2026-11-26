@@ -12,30 +12,30 @@
 
 #include "push_swap.h"
 
-uint8_t ft_init_context(t_context* context)
+uint8_t	ft_init_context(t_context *context)
 {
-    context->capacity = 64;
-    context->size = 0;
-    context->arr = malloc(sizeof(int32_t) * context->capacity);
-    if (!context->arr)
-        return 0;
-    return 1;
+	context->capacity = 64;
+	context->size = 0;
+	context->arr = malloc(sizeof(int32_t) * context->capacity);
+	if (!context->arr)
+		return (0);
+	return (1);
 }
 
-uint8_t ft_grow_context_arr(t_context *context)
+uint8_t	ft_grow_context_arr(t_context *context)
 {
-    int32_t *new_arr = malloc(sizeof(int32_t) * context->capacity * 2);
-    size_t i = 0;
+	int32_t *new_arr = malloc(sizeof(int32_t) * context->capacity * 2);
+	size_t i = 0;
 
-    if (!new_arr)
-        return 0;
-    while (i < context->size)
-    {
-        new_arr[i] = context->arr[i];
-        i++;
-    }
-    free(context->arr);
-    context->arr = new_arr;
-    context->capacity *= 2;
-    return 1;
+	if (!new_arr)
+		return (0);
+	while (i < context->size)
+	{
+		new_arr[i] = context->arr[i];
+		i++;
+	}
+	free(context->arr);
+	context->arr = new_arr;
+	context->capacity *= 2;
+	return (1);
 }

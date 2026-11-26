@@ -13,28 +13,28 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-#include <stdint.h>
-#include <stdlib.h>
+# include <stdint.h>
+# include <stdlib.h>
 
 typedef struct s_context
 {
-	int32_t	*arr;
-	size_t	size;
-	size_t	capacity;
-}	t_context;
+	int32_t			*arr;
+	size_t			size;
+	size_t			capacity;
+}					t_context;
 
-typedef struct	s_stack
+typedef struct s_stack
 {
 	int32_t			value;
 	size_t			size;
 	struct s_stack	*next;
 	struct s_stack	*prev;
-}	t_stack;
+}					t_stack;
 
-uint8_t	ft_validator(t_context *arr);
-uint8_t	ft_parser(char **av, t_context *out);
-float	ft_compute_disorder(t_context *stack_a);
-uint8_t ft_init_context(t_context* context);
-uint8_t ft_grow_context_arr(t_context *context);
+uint8_t				ft_validator(t_context *arr);
+uint8_t				ft_parser(char **av, t_context *out);
+float				ft_compute_disorder(t_context *stack_a);
+uint8_t				ft_init_context(t_context *context);
+uint8_t				ft_grow_context_arr(t_context *context);
 
 #endif

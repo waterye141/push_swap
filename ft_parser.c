@@ -43,22 +43,24 @@ static uint8_t	ft_atoi(const char **str, int32_t *out)
 
 uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
 {
+	int32_t	i;
+
 	if (ac <= 1)
-		return 0;
-	int32_t i = 0;
+		return (0);
+	i = 0;
 	while (i < ac)
 	{
 		if ((*out).size >= (*out).capacity && !ft_init_context(out))
-			return 0;
+			return (0);
 		ft_atoi(av, out->arr + out->size++);
 		while (**av == ' ')
 		{
 			if ((*out).size >= (*out).capacity && !ft_init_context(out))
-				return 0;
+				return (0);
 			ft_atoi(av, out->arr + out->size++);
 		}
 		av++;
 		i++;
 	}
-	return 1;
+	return (1);
 }
