@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:14:10 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/26 14:28:51 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/26 18:08:12 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ uint8_t	ft_validator(t_context *args)
 	i = 0;
 	while (i < args->size - 1)
 	{
-		j = i;
+		j = i + 1;
 		while (j < args->size)
 		{
 			if (args->arr[i] == args->arr[j])

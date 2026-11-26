@@ -6,13 +6,13 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:10:53 by albaz             #+#    #+#             */
-/*   Updated: 2026/11/26 16:54:49 by albaz            ###   ########.fr       */
+/*   Updated: 2026/11/26 18:06:37 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static uint8_t	ft_atoi(char **str, int32_t *out)
+static uint8_t	ft_atoi(const char **str, int32_t *out)
 {
 	uint8_t		n;
 	uint64_t	r;
