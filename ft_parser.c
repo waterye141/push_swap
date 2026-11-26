@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:10:53 by albaz             #+#    #+#             */
-/*   Updated: 2026/11/26 16:13:56 by albaz            ###   ########.fr       */
+/*   Updated: 2026/11/26 16:54:49 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,26 +41,58 @@ static uint8_t	ft_atoi(const char **str, int32_t *out)
 	return (1);
 }
 
-uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
+static uint8_t	ft_extract_strat(const char *flag, t_context *out)
 {
-	if (ac <= 1)
+	const char	names[4][8] = {"simple", "medium", "complex", "adaptive"};
+	const int	strats[4] = {SIMPLE, MEDIUM, COMPLEX, ADAPTIVE};
+	uint64_t			word;
+	uint64_t			len;
+	int32_t				i;
+
+	len = 0;
+	while (len <= 8 && flag[len])
+		len++;
+	if (len == 0 || len > 8)
 		return 0;
-	int32_t i = 1;
-	while (i < ac)
+	word = *(const uint64_t *)flag;
+	if (len < 8)
+		word &= (1ULL << (len * 8)) - 1;
+	i = 0;
+	while (i < 4)
 	{
-		if (out->size >= out->capacity && !ft_init_context(out))
-			return 0;
-		if (!ft_atoi(av, out->arr + out->size++))
-			return 0;
-		while (**av == ' ')
+		if (word == *(const uint64_t *)names[i])
 		{
-			if ((*out).size >= (*out).capacity && !ft_init_context(out))
-				return 0;
-			if (!ft_atoi(av, out->arr + out->size++))
-				return 0;
+			out->strategy = strats[i];
+			return 1;
 		}
-		av++;
 		i++;
 	}
-	return 1;
+	return 0;
+}
+
+uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
+{
+	int32_t	i;
+
+	if (ac <= 1)
+		return 0;
+	i = 1;
+	while (i < ac)
+	{
+		if ((*av)[0] == '-' && (*av)[1] == '-')
+		{
+			if ((i != 1 && i != ac - 1) || out->strategy != NONE
+				|| !ft_extract_strat(*av + 2, out))
+				return 0;
+		}
+		else if ((out->size >= out->capacity && !ft_init_context(out))
+			|| !ft_atoi(av, out->arr + out->size++))
+			return 0;
+		if (**av != ' ')
+		{
+			av++;
+			i++;
+		}
+	}
+	return out->size > 0;
 }

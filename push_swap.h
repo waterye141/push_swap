@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/24 20:40:11 by albaz            ###   ########.fr       */
+/*   Updated: 2026/11/26 16:25:13 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,26 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+typedef enum e_strat
+{
+	NONE,
+	SIMPLE,
+	MEDIUM,
+	COMPLEX,
+	ADAPTIVE
+} t_strat;
+
 typedef struct s_context
 {
 	int32_t	*arr;
 	size_t	size;
 	size_t	capacity;
+	t_strat strategy;
 } t_context;
 
 typedef struct	s_stack
 {
-	int				n;
+	int32_t			value;
 	size_t			size;
 	struct s_stack	*next;
 	struct s_stack	*prev;
