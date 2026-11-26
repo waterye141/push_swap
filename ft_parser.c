@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static uint8_t	ft_atoi(const char **str, int32_t *out)
+static uint8_t	ft_atoi(char **str, int32_t *out)
 {
 	uint8_t		n;
 	uint64_t	r;

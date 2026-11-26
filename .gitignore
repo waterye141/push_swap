@@ -1,2 +1,4 @@
 tools/*
 .vscode
+tests/*
+push_swap
