@@ -85,7 +85,7 @@ uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
 				|| !ft_extract_strat(*av + 2, out))
 				return 0;
 		}
-		else if ((out->size >= out->capacity && !ft_init_context(out))
+		else if ((out->size >= out->capacity && !ft_grow_context_arr(out))
 			|| !ft_atoi(av, out->arr + out->size++))
 			return 0;
 		if (**av != ' ')
