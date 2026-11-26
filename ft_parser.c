@@ -6,13 +6,13 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:10:53 by albaz             #+#    #+#             */
-/*   Updated: 2026/11/26 15:17:00 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/26 15:42:45 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static uint8_t	ft_atoi(const char **str, int32_t *out)
+static uint8_t	ft_atoi(char **str, int32_t *out)
 {
 	uint8_t		n;
 	uint64_t	r;
@@ -41,7 +41,7 @@ static uint8_t	ft_atoi(const char **str, int32_t *out)
 	return (1);
 }
 
-uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
+uint8_t	ft_parser(char **av, int32_t ac, t_context *out)
 {
 	int32_t	i;
 
@@ -50,14 +50,16 @@ uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
 	i = 0;
 	while (i < ac)
 	{
-		if ((*out).size >= (*out).capacity && !ft_init_context(out))
+		if (out->size >= out->capacity && !ft_grow_context_arr(out))
 			return (0);
-		ft_atoi(av, out->arr + out->size++);
+		if (!ft_atoi(av, out->arr + out->size++))
+			return (0);
 		while (**av == ' ')
 		{
-			if ((*out).size >= (*out).capacity && !ft_init_context(out))
+			if (out->size >= out->capacity && !ft_grow_context_arr(out))
 				return (0);
-			ft_atoi(av, out->arr + out->size++);
+			if (!ft_atoi(av, out->arr + out->size++))
+				return (0);
 		}
 		av++;
 		i++;
