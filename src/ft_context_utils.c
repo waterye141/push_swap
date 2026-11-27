@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:33:57 by albaz             #+#    #+#             */
-/*   Updated: 2026/11/27 12:40:50 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/27 17:16:33 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ uint8_t	ft_init_context(t_context *context)
 		return (0);
 	context->strategy = NONE;
 	context->has_bench = 0;
+	context->in_tail = 0;
+	context->rank = NULL;
 	return (1);
 }
 
