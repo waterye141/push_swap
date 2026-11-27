@@ -1,5 +1,9 @@
 tools/*
 .vscode
+<<<<<<< HEAD
 tests/*
 push_swap
 *.o
+=======
+push_swap
+>>>>>>> feature/parser-tokenize
