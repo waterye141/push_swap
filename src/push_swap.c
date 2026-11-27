@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/27 12:41:40 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/27 12:49:37 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	main(int ac, const char **av)
 		}
 		i = 0;
 		while (i < 4)
-		{	
+		{
 			printf("%d\n", stack_a->value);
 			stack_a = stack_a->next;
 			i++;
