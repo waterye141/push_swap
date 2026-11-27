@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/26 18:39:05 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/27 12:32:55 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stdint.h>
 # include <stdlib.h>
+# include <unistd.h>
 
 typedef enum e_strat
 {
@@ -33,12 +34,17 @@ typedef struct s_context
 	t_strat strategy;
 }	t_context;
 
-typedef struct s_stack
+typedef struct s_node
 {
 	int32_t			value;
-	size_t			size;
-	struct s_stack	*next;
-	struct s_stack	*prev;
+	struct s_node	*next;
+	struct s_node	*prev;
+}	t_node;
+
+typedef struct s_stack
+{
+	t_node	*head;
+	size_t	size;
 }	t_stack;
 
 uint8_t ft_init_context(t_context* context);
