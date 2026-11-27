@@ -41,29 +41,33 @@ static uint8_t	ft_atoi(const char **str, int32_t *out)
 	return (1);
 }
 
-static uint8_t	ft_match(const char **s, const char *name)
+static uint8_t	ft_match(const char** str, const uint64_t word)
 {
-	const char	*p;
+	const char* anchor = *str;
+	uint64_t str_word;
+	ptrdiff_t len;
 
-	p = *s;
-	while (*name && *p == *name)
+	while (*anchor && *anchor ^ 32u)
+		anchor++;
+	len = anchor - *str;
+	if (len == 0 || len > 8)
+		return 0;
+	str_word = *(uint64_t*)(*str) & (-1ULL >> (64 - len * 8));
+	if (str_word == 0x68636E6562 || str_word == word)
 	{
-		p++;
-		name++;
+		*str += len;
+		return 1;
 	}
-	if (*name || (*p != '\0' && *p != ' '))
-		return (0);
-	*s = p;
-	return (1);
+	return 0;
 }
 
 static uint8_t	ft_extract_flag(const char **s, t_context *out)
 {
-	const char	*names[4] = {"simple", "medium", "complex", "adaptive"};
+	const uint64_t	names[4] = {0x656C706D6973, 0x6D756964656D, 0x78656C706D6F63, 0x6576697470616461};
 	const int	strats[4] = {SIMPLE, MEDIUM, COMPLEX, ADAPTIVE};
 	int32_t		i;
 
-	if (ft_match(s, "bench"))
+	if (ft_match(s, 0x68636E6562))
 	{
 		if (out->has_bench)
 			return (0);
