@@ -1,5 +1,6 @@
 tools/*
 .vscode
+<<<<<<< HEAD
 tests/*
 push_swap
 *.o
