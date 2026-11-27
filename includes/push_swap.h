@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/27 14:28:34 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/27 17:29:09 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,21 @@ typedef enum e_strat
 	COMPLEX,
 	ADAPTIVE
 }	t_strat;
+
+typedef enum e_op
+{
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR
+}	t_op;
 
 typedef struct s_context
 {
@@ -50,11 +65,32 @@ typedef struct s_stack
 	size_t	size;
 }	t_stack;
 
+// init operations
 uint8_t ft_init_context(t_context* context);
 uint8_t ft_grow_context_arr(t_context *context);
 uint8_t	ft_validator(t_context *args);
 uint8_t	ft_parser(const char **av, int32_t ac, t_context *out);
 t_stack	*stack_init(t_context *ctx);
-void	stack_push(t_stack **stack_a, int value);
+void	push_stack(t_stack **stack_a, t_node *node);
+void	free_stack(t_stack **t_stack);
+
+// swap operations
+uint8_t	swap_a(t_stack **stack_a);
+uint8_t	swap_b(t_stack **stack_b);
+uint8_t	swap_stack(t_stack **stack_a, t_stack **t_stack_b);
+
+// push operations;
+uint8_t	push_a(t_stack **stack_a, t_stack **stack_b);
+uint8_t	push_b(t_stack **stack_b, t_stack **stack_a);
+
+// rotate operations
+uint8_t rotate_a(t_stack **stack_a);
+uint8_t	rotate_b(t_stack **stack_b);
+uint8_t	rotate_stack(t_stack **stack_a, t_stack **stack_b);
+
+// reverse rotate operations
+uint8_t reverse_rotate_a(t_stack **stack_a);
+uint8_t	reverse_rotate_b(t_stack **stack_b);
+uint8_t	reverse_rotate_stack(t_stack **stack_a, t_stack **stack_b);
 
 #endif
