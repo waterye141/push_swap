@@ -14,5 +14,6 @@ int	main(int ac, const char** av)
 	while (i < ctx.size)
 		printf("%d\n", ctx.arr[i++]);
 	printf("%d\n", ctx.strategy);
+	printf("%d\n", ctx.has_bench);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/26 16:25:13 by albaz            ###   ########.fr       */
+/*   Updated: 2026/11/26 19:30:21 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ typedef struct s_context
 	size_t	size;
 	size_t	capacity;
 	t_strat strategy;
+	uint8_t has_bench;
+	uint8_t in_tail;
 } t_context;
 
 typedef struct	s_stack

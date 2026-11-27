@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:10:53 by albaz             #+#    #+#             */
-/*   Updated: 2026/11/26 16:54:49 by albaz            ###   ########.fr       */
+/*   Updated: 2026/11/26 20:13:42 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,33 +41,61 @@ static uint8_t	ft_atoi(const char **str, int32_t *out)
 	return (1);
 }
 
-static uint8_t	ft_extract_strat(const char *flag, t_context *out)
+static uint8_t	ft_match(const char **s, const char *name)
 {
-	const char	names[4][8] = {"simple", "medium", "complex", "adaptive"};
-	const int	strats[4] = {SIMPLE, MEDIUM, COMPLEX, ADAPTIVE};
-	uint64_t			word;
-	uint64_t			len;
-	int32_t				i;
+	const char	*p;
 
-	len = 0;
-	while (len <= 8 && flag[len])
-		len++;
-	if (len == 0 || len > 8)
-		return 0;
-	word = *(const uint64_t *)flag;
-	if (len < 8)
-		word &= (1ULL << (len * 8)) - 1;
+	p = *s;
+	while (*name && *p == *name)
+	{
+		p++;
+		name++;
+	}
+	if (*name || (*p != '\0' && *p != ' '))
+		return (0);
+	*s = p;
+	return (1);
+}
+
+static uint8_t	ft_extract_flag(const char **s, t_context *out)
+{
+	const char	*names[4] = {"simple", "medium", "complex", "adaptive"};
+	const int	strats[4] = {SIMPLE, MEDIUM, COMPLEX, ADAPTIVE};
+	int32_t		i;
+
+	if (ft_match(s, "bench"))
+	{
+		if (out->has_bench)
+			return (0);
+		out->has_bench = 1;
+		return (1);
+	}
 	i = 0;
 	while (i < 4)
 	{
-		if (word == *(const uint64_t *)names[i])
+		if (ft_match(s, names[i]) && out->strategy == NONE)
 		{
 			out->strategy = strats[i];
-			return 1;
+			return (1);
 		}
 		i++;
 	}
-	return 0;
+	return (0);
+}
+
+static uint8_t	ft_parse_token(const char **s, t_context *out)
+{
+	if ((*s)[0] == '-' && (*s)[1] == '-')
+	{
+		out->in_tail = (out->size > 0);
+		*s += 2;
+		return (ft_extract_flag(s, out));
+	}
+	if (out->in_tail)
+		return (0);
+	if (out->size >= out->capacity && !ft_grow_context_arr(out))
+		return (0);
+	return (ft_atoi(s, out->arr + out->size++));
 }
 
 uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
@@ -75,26 +103,18 @@ uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
 	int32_t	i;
 
 	if (ac <= 1)
-		return 0;
-	i = 1;
-	while (i < ac)
+		return (0);
+	i = 0;
+	while (i < ac - 1)
 	{
-		if ((*av)[0] == '-' && (*av)[1] == '-')
-		{
-			if ((i != 1 && i != ac - 1) || out->strategy != NONE
-				|| !ft_extract_strat(*av + 2, out))
-				return 0;
-		}
-		else if ((out->size >= out->capacity && !ft_grow_context_arr(out))
-			|| !ft_atoi(av, out->arr + out->size++))
-			return 0;
-		if (**av != ' ')
-		{
-			av++;
+		while (*av[i] == ' ')
+			av[i]++;
+		if (*av[i] == '\0')
 			i++;
-		}
+		else if (!ft_parse_token(&av[i], out))
+			return (0);
 	}
 	if (out->strategy == NONE)
 		out->strategy = ADAPTIVE;
-	return out->size > 0;
+	return (out->size > 0);
 }
