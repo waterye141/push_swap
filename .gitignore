@@ -3,3 +3,4 @@ tools/*
 tests/*
 push_swap
 *.o
+compile_flags.txt
