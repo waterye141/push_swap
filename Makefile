@@ -1,24 +1,37 @@
-NAME=push_swap
+NAME     := push_swap
 
-SRCS=push_swap.c ft_compute_disorder.c ft_parser.c ft_validator.c ft_context_utils.c 
-CC=cc 
-CFLAGS=-Wall -Werror -Wextra -g 
-OBJS=$(SRCS:.c=.o)
+CC       := cc
+CFLAGS   := -Wall -Wextra -Werror
+INCLUDES := -I includes
 
-all : $(NAME)											
+SRCS     := src/push_swap.c \
+            src/ft_parser.c \
+            src/ft_validator.c \
+            src/ft_compute_disorder.c \
+            src/ft_context_utils.c \
+            # src/rotate_ops.c \
+            # src/simple.c \
+            # src/medium.c \
+            # src/complex.c \
+            # src/adaptive.c \
+            # src/bench.c
 
-$(NAME): $(OBJS) 
-	$(CC) $(CFLAGS) $^ -o $@
+OBJS     := $(SRCS:.c=.o)
 
-%.o : %.c push_swap.h
-	$(CC) $(CFLAGS) -c $< -o $@
+all: $(NAME)
 
-clean :
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+
+%.o: %.c includes/push_swap.h
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+clean:
 	rm -f $(OBJS)
 
-fclean : clean 
+fclean: clean
 	rm -f $(NAME)
 
-re : fclean all
+re: fclean all
 
-.PHONY : clean
+.PHONY: clean 
