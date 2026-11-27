@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/27 17:29:09 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/27 18:01:10 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,13 @@ typedef enum e_op
 	RRB,
 	RRR
 }	t_op;
+
+typedef struct	s_stats 
+{
+	int32_t	op_count;
+	int32_t	ops[11];
+	float	disorder;
+}	t_stats;
 
 typedef struct s_context
 {

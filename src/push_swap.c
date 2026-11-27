@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/27 15:39:31 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/27 17:40:46 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ int	main(int ac, const char** av)
 		&& ft_validator(ctx))
 	{
 		stack_a = stack_init(ctx);	
+		push_b(&stack_b, &stack_a);
 		t_node	*node = stack_a->head;
 		size_t	i = 0;
 		while (i < stack_a->size)
@@ -35,8 +36,6 @@ int	main(int ac, const char** av)
 			node = node->next;
 			i++;
 		}
-		free_stack(&stack_a);
-		free(stack_b);
 		return (0);
 	}
 	write(2, "Error\n", 6);

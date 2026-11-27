@@ -12,8 +12,8 @@ SRCS     := src/push_swap.c \
 			src/ft_fill_stack.c \
 			src/swap_ops.c \
 			src/push_ops.c \
-            src/rotate_ops.c \
-            src/reverse_rotate_ops.c \
+            src/rotations_ops.c \
+            src/reverse_rotations_ops.c \
             # src/simple.c \
             # src/medium.c \
             # src/complex.c \
