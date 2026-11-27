@@ -6,33 +6,46 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:53:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/27 12:31:22 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/27 14:43:01 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	push_a(t_stack *stack_a, int value)
+void	push_stack(t_stack **stack_a, int value)
 {
 	t_node	*node;
 
 	node = malloc(sizeof(t_node));
+	if (!node)
+		return ;
 	node->value = value;
-	node->next = stack_a->head;
-	stack_a->head = node;
+	if ((*stack_a)->size == 0)
+	{
+		node->next = node;
+		node->prev = node;
+	}
+	else
+	{
+		node->next = (*stack_a)->head;
+		node->prev = (*stack_a)->head->prev;
+		(*stack_a)->head->prev->next = node;
+		(*stack_a)->head->prev = node;
+	}
+	(*stack_a)->size++;
+	(*stack_a)->head = node;
 }
 
-t_stack	*ft_fill_stack(t_context *ctx)
+t_stack	*stack_init(t_context *ctx)
 {
 	t_stack	*stack_a;
-	size_t	i;
 
 	stack_a = malloc(sizeof(t_stack));
-	i = 0;
-	while (i < ctx->size)
-	{
-		push_a(stack_a, ctx->arr[i]);	
-		i++;
-	}
+	if (!stack_a)
+		return (NULL);
+	stack_a->head = NULL;
+	stack_a->size = 0;
+	while (ctx->size)
+		push_stack(&stack_a, ctx->arr[--ctx->size]);	
 	return (stack_a);
 }

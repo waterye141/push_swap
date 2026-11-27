@@ -9,6 +9,7 @@ SRCS     := src/push_swap.c \
             src/ft_validator.c \
             src/ft_compute_disorder.c \
             src/ft_context_utils.c \
+			src/ft_fill_stack.c
             # src/rotate_ops.c \
             # src/simple.c \
             # src/medium.c \
