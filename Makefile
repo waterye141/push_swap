@@ -1,7 +1,7 @@
 NAME     := push_swap
 
 CC       := cc
-CFLAGS   := -Wall -Wextra -Werror
+CFLAGS   := -Wall -Wextra -Werror -g -fsanitize=address,undefined
 INCLUDES := -I includes
 
 SRCS     := src/push_swap.c \
@@ -9,7 +9,11 @@ SRCS     := src/push_swap.c \
             src/ft_validator.c \
             src/ft_compute_disorder.c \
             src/ft_context_utils.c \
-            # src/rotate_ops.c \
+			src/stack_utils.c \
+			src/swap_ops.c \
+			src/push_ops.c \
+            src/rotations_ops.c \
+            src/reverse_rotations_ops.c \
             # src/simple.c \
             # src/medium.c \
             # src/complex.c \
