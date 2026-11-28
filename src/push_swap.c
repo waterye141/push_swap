@@ -6,12 +6,18 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/27 17:40:46 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/28 11:19:14 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
+
+void	free_all(t_stack **stack_a, t_stack **stack_b)
+{
+	free_stack(stack_a);
+	free_stack(stack_b);
+}
 
 int	main(int ac, const char** av)
 {
@@ -21,6 +27,8 @@ int	main(int ac, const char** av)
 
 	ctx = malloc(sizeof(t_context));
 	stack_b = malloc(sizeof(t_stack));
+	stack_b->head = NULL;
+	stack_b->size = 0;
 	if (!ctx || !stack_b)
 		return (1);
 	if (ft_init_context(ctx) && ft_parser(++av, ac, ctx) 
@@ -28,14 +36,26 @@ int	main(int ac, const char** av)
 	{
 		stack_a = stack_init(ctx);	
 		push_b(&stack_b, &stack_a);
+		push_b(&stack_b, &stack_a);
 		t_node	*node = stack_a->head;
 		size_t	i = 0;
 		while (i < stack_a->size)
 		{
-			printf("%d ", node->value);
+			printf("Stack a: %d\n", node->value);
 			node = node->next;
 			i++;
 		}
+		node = stack_b->head;
+		i = 0;
+		while (i < stack_b->size)
+		{
+			printf("Stack b: %d\n", node->value);
+			node = node->next;
+			i++;
+		}
+		free_all(&stack_a, &stack_b);
+		free(ctx->arr);
+		free(ctx);
 		return (0);
 	}
 	write(2, "Error\n", 6);

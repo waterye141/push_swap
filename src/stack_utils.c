@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_fill_stack.c                                    :+:      :+:    :+:   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:53:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/27 17:28:45 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/28 10:50:00 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,21 @@ void	push_stack(t_stack **stack, t_node *node)
 	}
 	(*stack)->size++;
 	(*stack)->head = node;
+}
+
+void	pop_stack(t_stack **stack)
+{
+	if ((*stack)->size == 1)	
+	{
+		free((*stack)->head);
+	}
+	else
+	{
+		(*stack)->head->prev->next = (*stack)->head->next;
+		(*stack)->head->next->prev = (*stack)->head->prev;
+		(*stack)->head = (*stack)->head->next;
+	}
+	(*stack)->size--;
 }
 
 static t_node	*ft_lstnew(int32_t content)

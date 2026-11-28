@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/27 18:01:10 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/28 10:44:33 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,13 +72,14 @@ typedef struct s_stack
 	size_t	size;
 }	t_stack;
 
-// init operations
+// init and stack operations
 uint8_t ft_init_context(t_context* context);
 uint8_t ft_grow_context_arr(t_context *context);
 uint8_t	ft_validator(t_context *args);
 uint8_t	ft_parser(const char **av, int32_t ac, t_context *out);
 t_stack	*stack_init(t_context *ctx);
-void	push_stack(t_stack **stack_a, t_node *node);
+void	push_stack(t_stack **stack, t_node *node);
+void	pop_stack(t_stack **stack);
 void	free_stack(t_stack **t_stack);
 
 // swap operations
