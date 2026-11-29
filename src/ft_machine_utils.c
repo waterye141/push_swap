@@ -15,9 +15,9 @@
 static uint8_t is_effective(t_machine* machine, t_op op)
 {
     if (op == PA)
-        return machine->a->size > 0;
-    if (op == PB)
         return machine->b->size > 0;
+    if (op == PB)
+        return machine->a->size > 0;
     if (op == SA)
         return machine->a->size > 1;
     if (op == SB)
@@ -38,7 +38,7 @@ static void ft_mutate(t_machine* machine, t_op op)
     else if (op == PA)
         push_a(&machine->a, &machine->b);
     else if (op == PB)
-        push_a(&machine->a, &machine->b);
+        push_b(&machine->b, &machine->a);
     else if (op == RA)
         rotate_a(&machine->a);
     else if (op == RB)

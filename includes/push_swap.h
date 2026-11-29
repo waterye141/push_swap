@@ -95,7 +95,7 @@ uint8_t	ft_validator(t_context *args);
 uint8_t	ft_parser(const char **av, int32_t ac, t_context *out);
 t_stack	*stack_init(t_context *ctx);
 void	push_stack(t_stack **stack, t_node *node);
-void	pop_stack(t_stack **stack);
+t_node*	pop_stack(t_stack **stack);
 void	free_stack(t_stack **t_stack);
 uint8_t				ft_normalizer(const int32_t *arr, uint32_t **ranked,
 						size_t size);

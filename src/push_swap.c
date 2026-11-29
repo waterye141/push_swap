@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/28 15:43:25 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/29 17:51:53 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,34 +39,17 @@ int	main(int ac, const char** av)
 		stack_a = stack_init(ctx);	
 		if (!ft_init_machine(machine, stack_a, stack_b, ctx))
 			return 0;
-		t_node	*node = stack_a->head;
+		ft_machine_apply(machine, PB);
+		ft_machine_apply(machine, PB);
+		ft_machine_apply(machine, PB);
+		t_node	*node = stack_b->head;
 		size_t	i = 0;
-		while (i < stack_a->size)
-		{
-			printf("Stack a: %d\n", node->value);
-			node = node->next;
-			i++;
-		}
-		if (!ft_machine_is_sorted(machine))
-			printf("stack a is not sorted");
-		ft_machine_apply(machine, SA);
-
-		printf("\n");
-		printf("\n");
-		printf("\n");
-		printf("\n");
-		
-		node = stack_a->head;
-		i = 0;
-		while (i < stack_a->size)
+		while (i < stack_b->size)
 		{
 			printf("Stack b: %d\n", node->value);
 			node = node->next;
 			i++;
 		}
-
-		if (ft_machine_is_sorted(machine))
-			printf("stack a is sorted");
 
 		free_all(&stack_a, &stack_b);
 		free(ctx->arr);
