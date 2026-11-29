@@ -14,6 +14,8 @@ SRCS     := src/push_swap.c \
 			src/push_ops.c \
             src/rotations_ops.c \
             src/reverse_rotations_ops.c \
+			src/ft_normalize.c \
+			src/sort_utils.c
             # src/simple.c \
             # src/medium.c \
             # src/complex.c \

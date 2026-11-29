@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/28 15:37:02 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/29 11:55:17 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,8 +83,8 @@ t_stack	*stack_init(t_context *ctx);
 void	push_stack(t_stack **stack, t_node *node);
 void	pop_stack(t_stack **stack);
 void	free_stack(t_stack **t_stack);
-uint8_t				ft_normalizer(const int32_t *arr, uint32_t **ranked,
-						size_t size);
+uint8_t	ft_normalizer(const int32_t *arr, uint32_t **ranked, 
+		size_t size);
 
 // swap operations
 uint8_t	swap_a(t_stack **stack_a);
@@ -104,5 +104,7 @@ uint8_t	rotate_stack(t_stack **stack_a, t_stack **stack_b);
 uint8_t reverse_rotate_a(t_stack **stack_a);
 uint8_t	reverse_rotate_b(t_stack **stack_b);
 uint8_t	reverse_rotate_stack(t_stack **stack_a, t_stack **stack_b);
+
+void	sort_3(t_stack **stack_a);
 
 #endif

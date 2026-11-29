@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:53:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/28 10:50:00 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:06:07 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	push_stack(t_stack **stack, t_node *node)
 
 void	pop_stack(t_stack **stack)
 {
-	if ((*stack)->size == 1)	
+	if ((*stack)->size == 1)
 	{
 		free((*stack)->head);
 	}
@@ -84,8 +84,8 @@ t_stack	*stack_init(t_context *ctx)
 	stack_a->size = 0;
 	while (ctx->size)
 	{
-		node = ft_lstnew(ctx->arr[--ctx->size]);
-		push_stack(&stack_a, node);	
+		node = ft_lstnew(ctx->rank[--ctx->size]);
+		push_stack(&stack_a, node);
 	}
 	return (stack_a);
 }
