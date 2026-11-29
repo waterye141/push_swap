@@ -44,7 +44,7 @@ static uint8_t	ft_atoi(const char **str, int32_t *out)
 static uint8_t	ft_match(const char **str, const uint64_t word)
 {
 	const char	*anchor = *str;
-	uint64_t	str_word;
+	u64	str_word;
 	ptrdiff_t	len;
 
 	while (*anchor && *anchor ^ 32u)
@@ -52,7 +52,7 @@ static uint8_t	ft_match(const char **str, const uint64_t word)
 	len = anchor - *str;
 	if (len == 0 || len > 8)
 		return (0);
-	str_word = *(uint64_t *)(*str) & (-1ULL >> (64 - len * 8));
+	str_word = *(u64 *)(*str) & (-1ULL >> (64 - len * 8));
 	if (str_word == 0x68636E6562 || str_word == word)
 	{
 		*str += len;
