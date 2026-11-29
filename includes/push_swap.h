@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/29 11:55:17 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/29 15:46:29 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,28 @@ typedef struct s_stack
 	t_node	*head;
 	size_t	size;
 }	t_stack;
+
+typedef enum e_loc
+{
+	TOP_A,
+	BOTTOM_A,
+	TOP_B,
+	BOTTOM_B
+}	t_loc;
+
+typedef struct s_partition
+{
+	t_loc	loc;
+	int32_t	lo;
+	size_t	size;
+}	t_partition;
+
+typedef struct	s_split
+{
+	t_partition	min;
+	t_partition	mid;
+	t_partition	max;
+}	t_split;
 
 // init and stack operations
 uint8_t ft_init_context(t_context* context);
