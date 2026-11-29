@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/28 15:37:02 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/28 19:46:00 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <stddef.h>
+
+typedef uint64_t __attribute__((may_alias, aligned(1))) u64;
 
 typedef enum e_strat
 {
@@ -50,15 +52,18 @@ typedef enum e_op
 	RR,
 	RRA,
 	RRB,
-	RRR
+	RRR,
+	COUNT
 }	t_op;
 
 typedef struct	s_stats 
 {
-	int32_t	op_count;
-	int32_t	ops[11];
-	float	disorder;
-}	t_stats;
+	t_op		*ops;
+	size_t		size;
+	size_t		capacity;
+	uint32_t	count[COUNT];
+	float		disorder;
+}				t_stats;
 
 
 typedef struct s_node
@@ -73,6 +78,15 @@ typedef struct s_stack
 	t_node	*head;
 	size_t	size;
 }	t_stack;
+
+typedef struct s_machine
+{
+	int32_t* input;
+	size_t input_size;
+	t_stack* a;
+	t_stack* b;
+	t_stats stats;
+}	t_machine;
 
 // init and stack operations
 uint8_t ft_init_context(t_context* context);
@@ -104,5 +118,17 @@ uint8_t	rotate_stack(t_stack **stack_a, t_stack **stack_b);
 uint8_t reverse_rotate_a(t_stack **stack_a);
 uint8_t	reverse_rotate_b(t_stack **stack_b);
 uint8_t	reverse_rotate_stack(t_stack **stack_a, t_stack **stack_b);
+
+//machine functinalities
+uint8_t ft_init_machine(t_machine* machine, t_stack* a, t_stack* b, t_context* ctx);
+void ft_machine_apply(t_machine* machine, t_op);
+void ft_machine_undo(t_machine* machine, int32_t k);
+uint8_t ft_machine_is_sorted(t_machine* machine);
+
+//stats functionalities
+uint8_t ft_init_stats(t_stats* stats);
+uint8_t	ft_grow_stats_op_arr(t_stats *stats);
+uint8_t ft_stats_push_op(t_stats* stats, t_op op);
+void	ft_print_ops(t_stats *stats);
 
 #endif
