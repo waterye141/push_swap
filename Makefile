@@ -1,7 +1,7 @@
 NAME     := push_swap
 
 CC       := cc
-CFLAGS   := -Wall -Wextra -Werror -g
+CFLAGS   := -Wall -Wextra -Werror -g -fsanitize=address,undefined
 INCLUDES := -I includes
 
 SRCS     := src/push_swap.c \
@@ -40,5 +40,6 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
+
 
 .PHONY: clean 

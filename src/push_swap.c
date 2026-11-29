@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/29 19:17:10 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:06:27 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,12 @@ void	free_all(t_stack **stack_a, t_stack **stack_b)
 	free_stack(stack_b);
 }
 
-int	main(int ac, const char **av)
+int	main(int ac, const char** av)
 {
 	t_context	*ctx;
 	t_stack		*stack_a;
 	t_stack		*stack_b;
-	t_machine	*machine;
+	t_machine* 	machine;
 
 	ctx = malloc(sizeof(t_context));
 	machine = malloc(sizeof(t_machine));
@@ -33,10 +33,10 @@ int	main(int ac, const char **av)
 	stack_b->size = 0;
 	if (!ctx || !stack_b)
 		return (1);
-	if (ft_init_context(ctx) && ft_parser(++av, ac, ctx) && ft_validator(ctx)
-		&& ft_normalizer(ctx->arr, &ctx->rank, ctx->size))
+	if (ft_init_context(ctx) && ft_parser(++av, ac, ctx) 
+		&& ft_validator(ctx) && ft_normalizer(ctx->arr, &ctx->rank, ctx->size))
 	{
-		stack_a = stack_init(ctx);
+		stack_a = stack_init(ctx);	
 		if (!ft_init_machine(machine, stack_a, stack_b, ctx))
 			return 0;
 		ft_machine_apply(machine, PB);
@@ -50,8 +50,7 @@ int	main(int ac, const char **av)
 			node = node->next;
 			i++;
 		}
-		if (ft_machine_is_sorted(machine))
-			printf("stack a is sorted");
+
 		free_all(&stack_a, &stack_b);
 		free(ctx->arr);
 		free(ctx->rank);

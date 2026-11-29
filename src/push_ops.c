@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:24:35 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/28 11:08:40 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:06:44 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 uint8_t	push_a(t_stack **stack_a, t_stack **stack_b)
 {
 	if ((*stack_b)->size == 0)
-		return (4);
+		return (3);
 	push_stack(stack_a, pop_stack(stack_b));
-	return (4);
+	return (3);
 }
 
 uint8_t	push_b(t_stack **stack_b, t_stack **stack_a)
