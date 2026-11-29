@@ -24,5 +24,4 @@ void	sort_2_b(t_stack **stack)
 
 void	sort_3(t_stack **stack)
 {
-
 }

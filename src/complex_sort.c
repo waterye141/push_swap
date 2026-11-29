@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-int	loc_value(t_machine	*machine, int loc)
+int	loc_value(t_machine *machine, int loc)
 {
 	if (loc == TOP_A)
 		return (t_machine->stack_a->head->value);
