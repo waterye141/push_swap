@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:53:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/28 16:06:07 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/11/29 19:18:38 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,12 +44,13 @@ void	push_stack(t_stack **stack, t_node *node)
 	(*stack)->head = node;
 }
 
-void	pop_stack(t_stack **stack)
+t_node*	pop_stack(t_stack **stack)
 {
-	if ((*stack)->size == 1)
-	{
-		free((*stack)->head);
-	}
+	t_node	*node;
+
+	node = (*stack)->head; 
+	if ((*stack)->size == 1)	
+		(*stack)->head = NULL;
 	else
 	{
 		(*stack)->head->prev->next = (*stack)->head->next;
@@ -57,6 +58,7 @@ void	pop_stack(t_stack **stack)
 		(*stack)->head = (*stack)->head->next;
 	}
 	(*stack)->size--;
+	return node;
 }
 
 static t_node	*ft_lstnew(int32_t content)

@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:58:48 by albaz             #+#    #+#             */
-/*   Updated: 2026/11/28 19:45:26 by albaz            ###   ########.fr       */
+/*   Updated: 2026/11/29 19:19:17 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,45 +14,45 @@
 
 static uint8_t	is_effective(t_machine *machine, t_op op)
 {
-	if (op == PA)
-		return (machine->a->size > 0);
-	if (op == PB)
-		return (machine->b->size > 0);
-	if (op == SA)
-		return (machine->a->size > 1);
-	if (op == SB)
-		return (machine->b->size > 1);
-	if (op == RA || op == RRA)
-		return (machine->a->size > 1);
-	if (op == RB || op == RRB)
-		return (machine->b->size > 1);
-	return (machine->a->size > 1 || machine->a->size > 1);
+    if (op == PA)
+        return machine->b->size > 0;
+    if (op == PB)
+        return machine->a->size > 0;
+    if (op == SA)
+        return machine->a->size > 1;
+    if (op == SB)
+        return machine->b->size > 1;
+    if (op == RA || op == RRA)
+        return machine->a->size > 1;
+    if (op == RB || op == RRB)
+        return machine->b->size > 1;
+    return (machine->a->size > 1 || machine->a->size > 1);
 }
 
 static void	ft_mutate(t_machine *machine, t_op op)
 {
-	if (op == SA)
-		swap_a(&machine->a);
-	else if (op == SB)
-		swap_b(&machine->b);
-	else if (op == PA)
-		push_a(&machine->a, &machine->b);
-	else if (op == PB)
-		push_a(&machine->a, &machine->b);
-	else if (op == RA)
-		rotate_a(&machine->a);
-	else if (op == RB)
-		rotate_b(&machine->b);
-	else if (op == RRA)
-		reverse_rotate_a(&machine->a);
-	else if (op == RRB)
-		reverse_rotate_b(&machine->b);
-	else if (op == SS)
-		swap_stack(&machine->a, &machine->b);
-	else if (op == RR)
-		rotate_stack(&machine->a, &machine->b);
-	else if (op == RRR)
-		reverse_rotate_stack(&machine->a, &machine->b);
+    if (op == SA)
+        swap_a(&machine->a);
+    else if (op == SB)
+        swap_b(&machine->b);
+    else if (op == PA)
+        push_a(&machine->a, &machine->b);
+    else if (op == PB)
+        push_b(&machine->b, &machine->a);
+    else if (op == RA)
+        rotate_a(&machine->a);
+    else if (op == RB)
+        rotate_b(&machine->b);
+    else if (op == RRA)
+        reverse_rotate_a(&machine->a);
+    else if (op == RRB)
+        reverse_rotate_b(&machine->b);
+    else if (op == SS)
+        swap_stack(&machine->a, &machine->b);
+    else if (op == RR)
+        rotate_stack(&machine->a, &machine->b);
+    else if (op == RRR)
+        reverse_rotate_stack(&machine->a, &machine->b);
 }
 
 static t_op	ft_reverse_op(t_op op)

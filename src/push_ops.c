@@ -14,24 +14,16 @@
 
 uint8_t	push_a(t_stack **stack_a, t_stack **stack_b)
 {
-	t_node	*node;
-
 	if ((*stack_b)->size == 0)
-		return (3);
-	node = (*stack_b)->head;
-	pop_stack(stack_b);
-	push_stack(stack_a, node);
-	return (3);
+		return (4);
+	push_stack(stack_a, pop_stack(stack_b));
+	return (4);
 }
 
 uint8_t	push_b(t_stack **stack_b, t_stack **stack_a)
 {
-	t_node	*node;
-
 	if ((*stack_a)->size == 0)
 		return (4);
-	node = (*stack_a)->head;
-	pop_stack(stack_a);
-	push_stack(stack_b, node);
+	push_stack(stack_b, pop_stack(stack_a));
 	return (4);
 }
