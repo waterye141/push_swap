@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/29 19:41:42 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/01 10:31:57 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,5 +152,7 @@ uint8_t				ft_init_stats(t_stats *stats);
 uint8_t				ft_grow_stats_op_arr(t_stats *stats);
 uint8_t				ft_stats_push_op(t_stats *stats, t_op op);
 void				ft_print_ops(t_stats *stats);
+
+void	three_way_quicksort(t_machine *machine, t_partition *partition);
 
 #endif

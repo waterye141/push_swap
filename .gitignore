@@ -3,4 +3,6 @@ tools/*
 tests/*
 push_swap
 *.o
-compile_flags.txt
+*.txt
+checker
+checker_linux

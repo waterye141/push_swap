@@ -44,12 +44,12 @@ void	push_stack(t_stack **stack, t_node *node)
 	(*stack)->head = node;
 }
 
-t_node*	pop_stack(t_stack **stack)
+t_node	*pop_stack(t_stack **stack)
 {
 	t_node	*node;
 
-	node = (*stack)->head; 
-	if ((*stack)->size == 1)	
+	node = (*stack)->head;
+	if ((*stack)->size == 1)
 		(*stack)->head = NULL;
 	else
 	{
@@ -58,7 +58,7 @@ t_node*	pop_stack(t_stack **stack)
 		(*stack)->head = (*stack)->head->next;
 	}
 	(*stack)->size--;
-	return node;
+	return (node);
 }
 
 static t_node	*ft_lstnew(int32_t content)
