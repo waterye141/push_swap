@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/01 12:35:36 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:49:09 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,17 +43,12 @@ int	main(int ac, const char **av)
 		all->size = stack_a->size;
 		all->lo = 0;
 		if (!ft_init_machine(machine, stack_a, stack_b, ctx))
-			return (0);
-		three_way_quicksort(machine, all);
-		// t_node *node = stack_a->head;
-		// size_t i = 0;
-		// while (i < stack_a->size)
-		// {
-		// 	printf("%d ", node->value);
-		// 	node = node->next;
-		// 	i++;
-		// }
+			return 0;
+
+		
+		ft_apply_simple(machine);
 		ft_print_ops(&machine->stats);
+			
 		free_all(&stack_a, &stack_b);
 		free(ctx->arr);
 		free(ctx->rank);

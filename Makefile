@@ -17,7 +17,11 @@ SRCS     := src/push_swap.c \
             src/ft_machine_utils.c \
             src/ft_normalize.c \
             src/ft_stats_utils.c \
-			src/complex_sort.c
+            src/turk/ft_best_move.c \
+            src/turk/ft_apply_simple.c \
+            src/turk/ft_sort_three.c \
+            src/turk/ft_rotate.c \
+            src/turk/ft_target.c \
             # src/simple.c \
             # src/medium.c \
             # src/complex.c \

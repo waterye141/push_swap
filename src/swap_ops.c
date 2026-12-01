@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   swap_ops.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:41:02 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/29 13:43:57 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:49:24 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 uint8_t	swap_a(t_stack **stack_a)
 {
-	uint8_t	value;
+	uint32_t	value;
 
 	if ((*stack_a)->size <= 1)
 		return (0);
