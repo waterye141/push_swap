@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/01 16:50:44 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:46:38 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int	main(int ac, const char **av)
 		stack_a = stack_init(ctx);
 		if (!ft_init_machine(machine, stack_a, stack_b, ctx))
 			return (0);
-		complex_sort(machine);
+		adaptive_sort(machine, ctx);
 		t_node *node = stack_a->head;
 		size_t i = 0;
 		while (i < stack_a->size)
