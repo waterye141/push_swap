@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 22:53:15 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/01 13:41:45 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/01 20:21:21 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,9 @@ static t_move	ft_eval_cost(t_machine *machine, size_t index, size_t target)
 	ia = (ssize_t)index;
 	tb = (ssize_t)target;
 	ra = ((ssize_t)machine->a->size - ia) % (ssize_t)machine->a->size;
-	rb = ((ssize_t)machine->b->size - tb) % (ssize_t)machine->b->size;
+	rb = 0;
+	if (machine->b->size > 0)
+		rb = ((ssize_t)machine->b->size - tb) % (ssize_t)machine->b->size;
 	move.cost = ft_max(ia, tb);
 	move.distance_a = ia;
 	move.distance_b = tb;
