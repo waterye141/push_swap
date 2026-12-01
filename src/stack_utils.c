@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:53:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/29 20:07:28 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:53:20 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,15 +78,17 @@ t_stack	*stack_init(t_context *ctx)
 {
 	t_stack	*stack_a;
 	t_node	*node;
+	size_t	len;
 
+	len = ctx->size;
 	stack_a = malloc(sizeof(t_stack));
 	if (!stack_a)
 		return (NULL);
 	stack_a->head = NULL;
 	stack_a->size = 0;
-	while (ctx->size)
+	while (len)
 	{
-		node = ft_lstnew(ctx->rank[--ctx->size]);
+		node = ft_lstnew(ctx->rank[--len]);
 		push_stack(&stack_a, node);
 	}
 	return (stack_a);

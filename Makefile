@@ -17,7 +17,8 @@ SRCS     := src/push_swap.c \
             src/ft_machine_utils.c \
             src/ft_normalize.c \
             src/ft_stats_utils.c \
-			src/complex_sort.c
+			src/complex_sort.c \
+			src/complex_sort_utils.c
             # src/simple.c \
             # src/medium.c \
             # src/complex.c \

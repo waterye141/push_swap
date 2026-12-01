@@ -6,13 +6,13 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:32:52 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/26 14:36:31 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:55:42 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	ft_compute_disorder(t_context *stack_a)
+float	ft_compute_disorder(t_context *ctx)
 {
 	size_t	i;
 	size_t	j;
@@ -22,13 +22,13 @@ float	ft_compute_disorder(t_context *stack_a)
 	total_pairs = 0;
 	mistakes = 0;
 	i = 0;
-	while (i < stack_a->size - 1)
+	while (i < ctx->size - 1)
 	{
 		j = i + 1;
-		while (j < stack_a->size)
+		while (j < ctx->size)
 		{
 			total_pairs++;
-			if (stack_a->arr[i] > stack_a->arr[j])
+			if (ctx->arr[i] > ctx->arr[j])
 				mistakes++;
 			j++;
 		}

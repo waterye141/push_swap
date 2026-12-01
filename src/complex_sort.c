@@ -6,47 +6,13 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:58:27 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/01 11:56:18 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:54:05 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	loc_value(t_machine *machine, int loc)
-{
-	if (loc == TOP_A)
-		return (machine->a->head->value);
-	if (loc == BOTTOM_A)
-		return (machine->a->head->prev->value);
-	if (loc == TOP_B)
-		return (machine->b->head->value);
-	return (machine->b->head->prev->value);
-}
-
-uint8_t	is_in_a(t_loc loc)
-{
-	return (loc == BOTTOM_A || loc == TOP_A);
-}
-
-void	move_from_to(t_machine *machine, t_loc from, t_loc to)
-{
-	if (from == to)
-		return ;
-	if (from == BOTTOM_A)
-		ft_machine_apply(machine, RRA);
-	if (from == BOTTOM_B)
-		ft_machine_apply(machine, RRB);
-	if (is_in_a(from) && !is_in_a(to))
-		ft_machine_apply(machine, PB);
-	if (!is_in_a(from) && is_in_a(to))
-		ft_machine_apply(machine, PA);
-	if (to == BOTTOM_A)
-		ft_machine_apply(machine, RA);
-	if (to == BOTTOM_B)
-		ft_machine_apply(machine, RB);
-}
-
-void	set_split_locs(t_loc src, t_split *sp)
+static void	set_split_locs(t_loc src, t_split *sp)
 {
 	sp->max.loc = TOP_A;
 	sp->mid.loc = BOTTOM_A;
@@ -62,7 +28,7 @@ void	set_split_locs(t_loc src, t_split *sp)
 		sp->min.loc = TOP_B;
 }
 
-void	init_splits(t_partition *partition, t_split *sp)
+static void	init_splits(t_partition *partition, t_split *sp)
 {
 	set_split_locs(partition->loc, sp);
 	sp->min.lo = partition->lo;
@@ -73,7 +39,7 @@ void	init_splits(t_partition *partition, t_split *sp)
 	sp->min.size = 0;
 }
 
-void	split_partitions(t_machine *machine, t_partition *partition,
+static void	split_partitions(t_machine *machine, t_partition *partition,
 		t_split *sp)
 {
 	int32_t	value;
@@ -101,7 +67,7 @@ void	split_partitions(t_machine *machine, t_partition *partition,
 	}
 }
 
-void	three_way_quicksort(t_machine *machine, t_partition *partition)
+static void	three_way_quicksort(t_machine *machine, t_partition *partition)
 {
 	t_split	sp;
 
@@ -116,4 +82,14 @@ void	three_way_quicksort(t_machine *machine, t_partition *partition)
 	three_way_quicksort(machine, &sp.max);
 	three_way_quicksort(machine, &sp.mid);
 	three_way_quicksort(machine, &sp.min);
+}
+
+void	complex_sort(t_machine *machine)
+{
+	t_partition	partition;
+
+	partition.size = machine->a->size;
+	partition.lo = 0;
+	partition.loc = TOP_A;
+	three_way_quicksort(machine, &partition);
 }

@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/01 12:35:36 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:50:44 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,10 @@ int	main(int ac, const char **av)
 	t_stack		*stack_a;
 	t_stack		*stack_b;
 	t_machine	*machine;
-	t_partition	*all;
 
 	ctx = malloc(sizeof(t_context));
 	machine = malloc(sizeof(t_machine));
 	stack_b = malloc(sizeof(t_stack));
-	all = malloc(sizeof(t_partition));
 	stack_b->head = NULL;
 	stack_b->size = 0;
 	if (!ctx || !stack_b)
@@ -39,26 +37,22 @@ int	main(int ac, const char **av)
 		&& ft_normalizer(ctx->arr, &ctx->rank, ctx->size))
 	{
 		stack_a = stack_init(ctx);
-		all->loc = TOP_A;
-		all->size = stack_a->size;
-		all->lo = 0;
 		if (!ft_init_machine(machine, stack_a, stack_b, ctx))
 			return (0);
-		three_way_quicksort(machine, all);
-		// t_node *node = stack_a->head;
-		// size_t i = 0;
-		// while (i < stack_a->size)
-		// {
-		// 	printf("%d ", node->value);
-		// 	node = node->next;
-		// 	i++;
-		// }
+		complex_sort(machine);
+		t_node *node = stack_a->head;
+		size_t i = 0;
+		while (i < stack_a->size)
+		{
+			printf("%d ", node->value);
+			node = node->next;
+			i++;
+		}
 		ft_print_ops(&machine->stats);
 		free_all(&stack_a, &stack_b);
 		free(ctx->arr);
 		free(ctx->rank);
 		free(ctx);
-		free(all);
 		free(machine->stats.ops);
 		free(machine);
 		return (0);

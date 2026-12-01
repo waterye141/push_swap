@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/01 10:31:57 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:38:15 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,6 +110,7 @@ typedef struct s_machine
 }					t_machine;
 
 // init and stack operations
+float	ft_compute_disorder(t_context *ctx);
 uint8_t ft_init_context(t_context* context);
 uint8_t ft_grow_context_arr(t_context *context);
 uint8_t	ft_validator(t_context *args);
@@ -153,6 +154,12 @@ uint8_t				ft_grow_stats_op_arr(t_stats *stats);
 uint8_t				ft_stats_push_op(t_stats *stats, t_op op);
 void				ft_print_ops(t_stats *stats);
 
-void	three_way_quicksort(t_machine *machine, t_partition *partition);
+// complex sort
+void				complex_sort(t_machine *machine);
+int32_t				loc_value(t_machine *machine, t_loc loc);
+void				move_from_to(t_machine *machine, t_loc from, t_loc to);
+
+// adaptive sort
+void				adaptive_sort(t_machine *machine, t_context *ctx);
 
 #endif
