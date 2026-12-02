@@ -1,7 +1,7 @@
 NAME     := push_swap
 
 CC       := cc
-CFLAGS   := -Wall -Wextra -Werror -g #-fsanitize=address,undefined
+CFLAGS   := -Wall -Wextra -Werror -g -fsanitize=address,undefined
 INCLUDES := -I includes
 
 SRCS     := src/push_swap.c \
@@ -21,11 +21,11 @@ SRCS     := src/push_swap.c \
 			src/complex_sort_utils.c \
 			src/adaptive_sort.c \
 			src/ft_calloc.c \
-            src/turk/ft_best_move.c \
-            src/turk/ft_apply_simple.c \
-            src/turk/ft_sort_three.c \
-            src/turk/ft_rotate.c \
-            src/turk/ft_target.c \
+            src/greedy_insertion/ft_best_move.c \
+            src/greedy_insertion/ft_apply_simple.c \
+            src/greedy_insertion/ft_sort_three.c \
+            src/greedy_insertion/ft_rotate.c \
+            src/greedy_insertion/ft_target.c \
 
 OBJS     := $(SRCS:.c=.o)
 
@@ -44,6 +44,5 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
-
 
 .PHONY: clean 
