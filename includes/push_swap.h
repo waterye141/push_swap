@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/01 18:55:51 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:11:35 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,6 +109,13 @@ typedef struct s_machine
 	t_stats			stats;
 }					t_machine;
 
+typedef struct s_move
+{
+	ssize_t				cost;
+	ssize_t				distance_a;
+	ssize_t				distance_b;
+}					t_move;
+
 // init and stack operations
 void				*ft_calloc(size_t nmemb, size_t size);
 float				ft_compute_disorder(t_context *ctx);
@@ -145,7 +152,8 @@ uint8_t				reverse_rotate_stack(t_stack **stack_a, t_stack **stack_b);
 // machine functinalities
 uint8_t				ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
 						t_context *ctx);
-void				ft_machine_apply(t_machine *machine, t_op op);
+t_node				*ft_stack_at(t_stack *stack, size_t index);
+void				ft_machine_apply(t_machine *machine, t_op);
 void				ft_machine_undo(t_machine *machine, int32_t k);
 uint8_t				ft_machine_is_sorted(t_machine *machine);
 
@@ -164,5 +172,14 @@ void				adaptive_sort(t_machine *machine, t_context *ctx);
 void				simple_sort(t_machine *machine);
 void				medium_sort(t_machine *machine);
 void				complex_sort(t_machine *machine);
+// turk functionalities
+size_t				ft_target_desc(t_machine *machine, size_t imax, int32_t val);
+size_t				ft_target_asc(t_machine *machine, size_t imin, int32_t val);
+void				ft_rot_a(t_machine *machine, int32_t distance);
+void				ft_rot_b(t_machine *machine, int32_t distance);
+void				ft_apply_rot(t_machine *machine, int32_t distance_a, int32_t distance_b);
+void				ft_sort_three(t_machine *machine);
+t_move 				ft_best_move(t_machine* machine, size_t imax);
+void				ft_apply_simple(t_machine* machine);
 
 #endif

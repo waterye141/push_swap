@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:58:48 by albaz             #+#    #+#             */
-/*   Updated: 2026/11/29 19:19:17 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:46:34 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,19 @@
 
 static uint8_t	is_effective(t_machine *machine, t_op op)
 {
-	if (op == PA)
-		return (machine->b->size > 0);
-	if (op == PB)
-		return (machine->a->size > 0);
-	if (op == SA)
-		return (machine->a->size > 1);
-	if (op == SB)
-		return (machine->b->size > 1);
-	if (op == RA || op == RRA)
-		return (machine->a->size > 1);
-	if (op == RB || op == RRB)
-		return (machine->b->size > 1);
-	return (machine->a->size > 1 || machine->a->size > 1);
+    if (op == PA)
+        return machine->b->size > 0;
+    if (op == PB)
+        return machine->a->size > 0;
+    if (op == SA)
+        return machine->a->size > 1;
+    if (op == SB)
+        return machine->b->size > 1;
+    if (op == RA || op == RRA)
+        return machine->a->size > 1;
+    if (op == RB || op == RRB)
+        return machine->b->size > 1;
+    return (machine->a->size > 1 || machine->b->size > 1);
 }
 
 static void	ft_mutate(t_machine *machine, t_op op)
@@ -108,7 +108,7 @@ void	ft_machine_undo(t_machine *machine, int32_t k)
 	}
 }
 
-static t_node	*ft_stack_at(t_stack *stack, size_t index)
+t_node	*ft_stack_at(t_stack *stack, size_t index)
 {
 	size_t	i;
 	t_node	*current;

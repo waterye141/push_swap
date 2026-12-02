@@ -20,7 +20,12 @@ SRCS     := src/push_swap.c \
 			src/complex_sort.c \
 			src/complex_sort_utils.c \
 			src/adaptive_sort.c \
-			src/ft_calloc.c
+			src/ft_calloc.c \
+            src/turk/ft_best_move.c \
+            src/turk/ft_apply_simple.c \
+            src/turk/ft_sort_three.c \
+            src/turk/ft_rotate.c \
+            src/turk/ft_target.c \
 
 OBJS     := $(SRCS:.c=.o)
 

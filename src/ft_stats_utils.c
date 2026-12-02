@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 17:00:56 by albaz             #+#    #+#             */
-/*   Updated: 2026/11/28 19:24:46 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/01 13:33:03 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,11 +86,11 @@ void	ft_print_ops(t_stats *stats)
 	size_t	len;
 	size_t	i;
 
-	len = 0;
 	i = 0;
 	while (i < stats->size)
 	{
 		ft_op_name(stats->ops[i], name);
+		len = 0;
 		while (name[len])
 			len++;
 		write(1, name, len);
