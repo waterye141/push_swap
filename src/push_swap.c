@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/02 13:11:30 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/02 16:02:01 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,19 +30,19 @@ static void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
 		free_stack(stack_b);
 }
 
-static void	strat_selector(t_machine *machine, t_context *ctx)
-{
-	if (ctx->has_bench)
-		close(1);
-	if (ctx->strategy == SIMPLE)
-		ft_apply_simple(machine);
-	else if (ctx->strategy == MEDIUM)
-		printf("medium");
-	else if (ctx->strategy == COMPLEX)
-		complex_sort(machine);
-	else
-		adaptive_sort(machine, ctx);
-}
+// static void	strat_selector(t_machine *machine, t_context *ctx)
+// {
+// 	if (ctx->has_bench)
+// 		close(1);
+// 	if (ctx->strategy == SIMPLE)
+// 		ft_apply_simple(machine);
+// 	else if (ctx->strategy == MEDIUM)
+// 		printf("medium");
+// 	else if (ctx->strategy == COMPLEX)
+// 		complex_sort(machine);
+// 	else
+// 		adaptive_sort(machine, ctx);
+// }
 
 int	main(int ac, const char **av)
 {
@@ -51,9 +51,9 @@ int	main(int ac, const char **av)
 	t_stack		*stack_b;
 	t_machine	*machine;
 
-	ctx = ft_calloc(1, sizeof(t_context));
-	machine = ft_calloc(1, sizeof(t_machine));
-	stack_b = ft_calloc(1, sizeof(t_stack));
+	ctx = malloc(sizeof(t_context));
+	machine = malloc(sizeof(t_machine));
+	stack_b = malloc(sizeof(t_stack));
 	if (!ctx || !machine)
 		return (1);
 	if (ft_init_context(ctx) && ft_parser(++av, ac, ctx) && ft_validator(ctx)
@@ -63,15 +63,10 @@ int	main(int ac, const char **av)
 		if (!ft_init_machine(machine, stack_a, stack_b, ctx))
 			return 0;
 
-		
-		ft_apply_medium(machine, 0);
+		ft_apply_simple(machine);
 		ft_print_ops(&machine->stats);
+		
 		free_all(&stack_a, &stack_b, ctx, machine);
-		free(ctx->arr);
-		free(ctx->rank);
-		free(ctx);
-		free(machine->stats.ops);
-		free(machine);
 		return (0);
 	}
 	write(2, "Error\n", 6);

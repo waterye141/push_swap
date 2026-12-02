@@ -6,11 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/02 10:11:35 by aboughad         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/01 21:58:17 by albaz            ###   ########.fr       */
->>>>>>> 09860b5 (feat: finish meadium startegy (chunk sort with greedy insertion))
+/*   Updated: 2026/12/02 16:48:09 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,9 +111,9 @@ typedef struct s_machine
 
 typedef struct s_move
 {
-	ssize_t				cost;
-	ssize_t				distance_a;
-	ssize_t				distance_b;
+	ssize_t				from;
+	ssize_t				to;
+	size_t				cost;
 }					t_move;
 
 // init and stack operations
@@ -176,17 +172,17 @@ void				adaptive_sort(t_machine *machine, t_context *ctx);
 void				simple_sort(t_machine *machine);
 void				medium_sort(t_machine *machine);
 void				complex_sort(t_machine *machine);
+
 // turk functionalities
-size_t				ft_target_desc(t_machine *machine, size_t imax, int32_t val);
-size_t				ft_target_asc(t_machine *machine, size_t imin, int32_t val);
-void				ft_rot_a(t_machine *machine, int32_t distance);
-void				ft_rot_b(t_machine *machine, int32_t distance);
-void				ft_apply_rot(t_machine *machine, int32_t distance_a, int32_t distance_b);
-void				ft_sort_three(t_machine *machine);
-t_move 				ft_best_move(t_machine* machine, size_t imax);
-void				ft_apply_simple(t_machine* machine);
-t_move				ft_eval_cost(t_machine *machine, size_t index, size_t target);
-ssize_t				ft_mod(ssize_t a, ssize_t b);
+void	ft_apply_rot(t_machine *m, ssize_t da, ssize_t db);
+void	ft_apply_simple(t_machine* machine);
+int32_t	ft_value(int32_t value, uint8_t is_descending);
+ssize_t	ft_distance(size_t i, size_t size);
+size_t	ft_cost(ssize_t distance_a, ssize_t distance_b);
+void	ft_push_cheapest(t_machine *machine, uint8_t to_b);
+size_t	ft_target(t_stack *stack, int32_t value, uint8_t desc);
+void	ft_sort_three(t_machine *machine);
+
 
 // windowed greedy insertion
 void ft_apply_medium(t_machine *machine, int32_t control);

@@ -5,55 +5,73 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 17:29:00 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/01 12:51:28 by albaz            ###   ########.fr       */
+/*   Created: 2026/12/02 16:42:38 by albaz             #+#    #+#             */
+/*   Updated: 2026/12/02 16:42:45 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-size_t	ft_target_desc(t_machine *machine, size_t imax, int32_t val)
+static size_t	ft_find_max(t_stack *stack, uint8_t desc)
 {
-	int32_t	size;
-	int32_t	lo;
-	int32_t	hi;
-	int32_t	mid;
+	t_node	*node;
+	size_t	i;
+	size_t	imax;
+	int32_t	max_key;
+	int32_t	key;
 
-	size = (int32_t)machine->b->size;
-	if (size == 0)
-		return (0);
-	lo = 0;
-	hi = size;
-	while (lo < hi)
+	node = ft_stack_at(stack, 0);
+	imax = 0;
+	max_key = ft_value(node->value, desc);
+	i = 0;
+	while (i < stack->size)
 	{
-		mid = lo + (hi - lo) / 2;
-		if (ft_stack_at(machine->b, (imax + mid) % size)->value < val)
-			hi = mid;
-		else
-			lo = mid + 1;
+		key = ft_value(node->value, desc);
+		if (key > max_key)
+		{
+			max_key = key;
+			imax = i;
+		}
+		node = node->next;
+		i++;
 	}
-	return ((imax + lo) % size);
+	return (imax);
 }
 
-size_t	ft_target_asc(t_machine *machine, size_t imin, int32_t val)
+static size_t	ft_find_best(t_stack *stack, int32_t want, uint8_t desc)
 {
-	int32_t	size;
-	int32_t	lo;
-	int32_t	hi;
-	int32_t	mid;
+	t_node	*node;
+	size_t	i;
+	size_t	best;
+	int32_t	best_key;
+	int32_t	key;
 
-	size = (int32_t)machine->a->size;
-	if (size == 0)
-		return (0);
-	lo = 0;
-	hi = size;
-	while (lo < hi)
+	node = ft_stack_at(stack, 0);
+	best = SIZE_MAX;
+	best_key = 0;
+	i = 0;
+	while (i < stack->size)
 	{
-		mid = lo + (hi - lo) / 2;
-		if (ft_stack_at(machine->a, (imin + mid) % size)->value > val)
-			hi = mid;
-		else
-			lo = mid + 1;
+		key = ft_value(node->value, desc);
+		if (key < want && (best == SIZE_MAX || key > best_key))
+		{
+			best = i;
+			best_key = key;
+		}
+		node = node->next;
+		i++;
 	}
-	return ((imin + lo) % size);
+	return (best);
+}
+
+size_t	ft_target(t_stack *stack, int32_t value, uint8_t desc)
+{
+	size_t	best;
+
+	if (stack->size == 0)
+		return (0);
+	best = ft_find_best(stack, ft_value(value, desc), desc);
+	if (best == SIZE_MAX)
+		return (ft_find_max(stack, desc));
+	return (best);
 }

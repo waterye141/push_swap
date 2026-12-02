@@ -1,7 +1,7 @@
 NAME     := push_swap
 
 CC       := cc
-CFLAGS   := -Wall -Wextra -Werror -g
+CFLAGS   := -Wall -Wextra -Werror -g -fsanitize=address,undefined
 INCLUDES := -I includes
 
 SRCS     := src/push_swap.c \
@@ -17,29 +17,15 @@ SRCS     := src/push_swap.c \
             src/ft_machine_utils.c \
             src/ft_normalize.c \
             src/ft_stats_utils.c \
-<<<<<<< HEAD
-			src/complex_sort.c \
-			src/complex_sort_utils.c \
-			src/adaptive_sort.c \
-			src/ft_calloc.c \
-            src/greedy_insertion/ft_best_move.c \
             src/greedy_insertion/ft_apply_simple.c \
             src/greedy_insertion/ft_sort_three.c \
-            src/greedy_insertion/ft_rotate.c \
-            src/greedy_insertion/ft_target.c \
-=======
-            src/turk/ft_best_move.c \
-            src/turk/ft_apply_simple.c \
-            src/turk/ft_sort_three.c \
-            src/turk/ft_rotate.c \
-            src/turk/ft_target.c \
-            src/windowed-greedy-insertion/ft_apply_medium.c
+            src/greedy.c
+            #src/windowed-greedy-insertion/ft_apply_medium.c
             # src/simple.c \
             # src/medium.c \
             # src/complex.c \
             # src/adaptive.c \
             # src/bench.c
->>>>>>> 09860b5 (feat: finish meadium startegy (chunk sort with greedy insertion))
 
 OBJS     := $(SRCS:.c=.o)
 
