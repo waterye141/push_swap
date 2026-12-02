@@ -1,7 +1,7 @@
 NAME     := push_swap
 
 CC       := cc
-CFLAGS   := -Wall -Wextra -Werror -g -fsanitize=address,undefined
+CFLAGS   := -Wall -Wextra -Werror -g #-fsanitize=address,undefined
 INCLUDES := -I includes
 
 SRCS     := src/push_swap.c \
@@ -21,6 +21,7 @@ SRCS     := src/push_swap.c \
 			src/complex_sort_utils.c \
 			src/adaptive_sort.c \
 			src/ft_calloc.c \
+			src/bench.c \
             src/greedy_insertion/ft_best_move.c \
             src/greedy_insertion/ft_apply_simple.c \
             src/greedy_insertion/ft_sort_three.c \
@@ -31,11 +32,11 @@ OBJS     := $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
-
 %.o: %.c includes/push_swap.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 clean:
 	rm -f $(OBJS)

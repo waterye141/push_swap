@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/02 10:23:29 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:28:56 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,6 @@ static void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
 
 static void	strat_selector(t_machine *machine, t_context *ctx)
 {
-	if (ctx->has_bench)
-		close(1);
 	if (ctx->strategy == SIMPLE)
 		ft_apply_simple(machine);
 	else if (ctx->strategy == MEDIUM)
@@ -42,6 +40,9 @@ static void	strat_selector(t_machine *machine, t_context *ctx)
 		complex_sort(machine);
 	else
 		adaptive_sort(machine, ctx);
+	ft_print_ops(&machine->stats);
+	if (ctx->has_bench)
+		ft_bench(ctx->strategy, machine->stats);
 }
 
 int	main(int ac, const char **av)
@@ -51,9 +52,9 @@ int	main(int ac, const char **av)
 	t_stack		*stack_b;
 	t_machine	*machine;
 
-	ctx = ft_calloc(1, sizeof(t_context));
-	machine = ft_calloc(1, sizeof(t_machine));
-	stack_b = ft_calloc(1, sizeof(t_stack));
+	ctx = malloc(sizeof(t_context));
+	machine = malloc(sizeof(t_machine));
+	stack_b = malloc(sizeof(t_stack));
 	if (!ctx || !machine)
 		return (1);
 	if (ft_init_context(ctx) && ft_parser(++av, ac, ctx) && ft_validator(ctx)
@@ -63,16 +64,10 @@ int	main(int ac, const char **av)
 		if (!ft_init_machine(machine, stack_a, stack_b, ctx))
 			return 0;
 		strat_selector(machine, ctx);
-		ft_print_ops(&machine->stats);
 		free_all(&stack_a, &stack_b, ctx, machine);
-		free(ctx->arr);
-		free(ctx->rank);
-		free(ctx);
-		free(machine->stats.ops);
-		free(machine);
-		return (0);
+		exit(EXIT_SUCCESS);
 	}
 	write(2, "Error\n", 6);
 	free_all(&stack_a, &stack_b, ctx, machine);
-	return (1);
+	exit(EXIT_FAILURE);
 }

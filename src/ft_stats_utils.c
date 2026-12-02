@@ -6,13 +6,13 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 17:00:56 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/01 13:33:03 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/02 16:52:44 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-uint8_t	ft_init_stats(t_stats *stats)
+uint8_t	ft_init_stats(t_stats *stats, t_context *ctx)
 {
 	size_t	i;
 
@@ -27,7 +27,7 @@ uint8_t	ft_init_stats(t_stats *stats)
 		stats->count[i] = 0;
 		i++;
 	}
-	stats->disorder = 0.0f;
+	stats->disorder = ft_compute_disorder(ctx);
 	return (1);
 }
 
@@ -57,6 +57,7 @@ uint8_t	ft_stats_push_op(t_stats *stats, t_op op)
 		return (0);
 	stats->ops[stats->size] = op;
 	stats->size++;
+	stats->count[op]++;
 	return (1);
 }
 

@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/02 10:11:35 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:08:11 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,14 @@
 # include <unistd.h>
 
 typedef uint64_t __attribute__((may_alias, aligned(1)))	u64;
+
+# ifndef SPLIT_MAX_PCT
+#  define SPLIT_MAX_PCT 63
+# endif
+
+# ifndef SPLIT_MID_PCT
+#  define SPLIT_MID_PCT 25
+# endif
 
 typedef enum e_strat
 {
@@ -154,11 +162,10 @@ uint8_t				ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
 						t_context *ctx);
 t_node				*ft_stack_at(t_stack *stack, size_t index);
 void				ft_machine_apply(t_machine *machine, t_op);
-void				ft_machine_undo(t_machine *machine, int32_t k);
 uint8_t				ft_machine_is_sorted(t_machine *machine);
 
 // stats functionalities
-uint8_t				ft_init_stats(t_stats *stats);
+uint8_t				ft_init_stats(t_stats *stats, t_context *ctx);
 uint8_t				ft_grow_stats_op_arr(t_stats *stats);
 uint8_t				ft_stats_push_op(t_stats *stats, t_op op);
 void				ft_print_ops(t_stats *stats);
@@ -172,6 +179,7 @@ void				adaptive_sort(t_machine *machine, t_context *ctx);
 void				simple_sort(t_machine *machine);
 void				medium_sort(t_machine *machine);
 void				complex_sort(t_machine *machine);
+
 // turk functionalities
 size_t				ft_target_desc(t_machine *machine, size_t imax, int32_t val);
 size_t				ft_target_asc(t_machine *machine, size_t imin, int32_t val);
@@ -181,5 +189,8 @@ void				ft_apply_rot(t_machine *machine, int32_t distance_a, int32_t distance_b)
 void				ft_sort_three(t_machine *machine);
 t_move 				ft_best_move(t_machine* machine, size_t imax);
 void				ft_apply_simple(t_machine* machine);
+
+// benchmarking
+void				ft_bench(t_strat strat, t_stats stats);
 
 #endif
