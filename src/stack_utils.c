@@ -3,10 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:53:46 by aboughad          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/12/01 19:03:08 by aboughad         ###   ########.fr       */
+=======
+/*   Updated: 2026/12/01 22:10:47 by albaz            ###   ########.fr       */
+>>>>>>> b1f920f (fix: stop decreasing ctx->size when iterating)
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,9 +93,10 @@ t_stack	*stack_init(t_context *ctx)
 		return (NULL);
 	stack_a->head = NULL;
 	stack_a->size = 0;
-	while (len)
+	size_t size = ctx->size;
+	while (size)
 	{
-		node = ft_lstnew(ctx->rank[--len]);
+		node = ft_lstnew(ctx->rank[--size]);
 		push_stack(&stack_a, node);
 	}
 	return (stack_a);
