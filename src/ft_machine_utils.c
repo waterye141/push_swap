@@ -14,19 +14,19 @@
 
 static uint8_t	is_effective(t_machine *machine, t_op op)
 {
-    if (op == PA)
-        return machine->b->size > 0;
-    if (op == PB)
-        return machine->a->size > 0;
-    if (op == SA)
-        return machine->a->size > 1;
-    if (op == SB)
-        return machine->b->size > 1;
-    if (op == RA || op == RRA)
-        return machine->a->size > 1;
-    if (op == RB || op == RRB)
-        return machine->b->size > 1;
-    return (machine->a->size > 1 || machine->b->size > 1);
+	if (op == PA)
+		return (machine->b->size > 0);
+	if (op == PB)
+		return (machine->a->size > 0);
+	if (op == SA)
+		return (machine->a->size > 1);
+	if (op == SB)
+		return (machine->b->size > 1);
+	if (op == RA || op == RRA)
+		return (machine->a->size > 1);
+	if (op == RB || op == RRB)
+		return (machine->b->size > 1);
+	return (machine->a->size > 1 || machine->b->size > 1);
 }
 
 static void	ft_mutate(t_machine *machine, t_op op)

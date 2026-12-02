@@ -14,7 +14,8 @@
 
 static void	ft_putnbr_fd(int n, int fd)
 {
-	int32_t number;
+	int32_t	number;
+
 	if (n == -2147483648)
 	{
 		write(2, "-2147483648", fd);
@@ -33,7 +34,7 @@ static void	ft_putnbr_fd(int n, int fd)
 
 static void	display_disorder(float disorder)
 {
-	int32_t scaled;
+	int32_t	scaled;
 
 	scaled = (int32_t)(disorder * 10000.0f);
 	ft_putnbr_fd(scaled / 100, 2);
@@ -101,10 +102,10 @@ void	ft_bench(t_strat strat, t_stats stats)
 {
 	int32_t	total_ops;
 
-	total_ops = stats.count[SA] +  stats.count[SB] +  stats.count[SS] + 
-		 stats.count[PA] +  stats.count[PB] +  stats.count[RA] + 
-		 stats.count[RB] +  stats.count[RR] +  stats.count[RRA] + 
-		 stats.count[RRB] +  stats.count[RRR];
+	total_ops = stats.count[SA] + stats.count[SB] + stats.count[SS]
+		+ stats.count[PA] + stats.count[PB] + stats.count[RA] + stats.count[RB]
+		+ stats.count[RR] + stats.count[RRA] + stats.count[RRB]
+		+ stats.count[RRR];
 	write(2, "[bench] disorder: ", 18);
 	display_disorder(stats.disorder);
 	write(2, "[bench] strategy: ", 18);
@@ -112,5 +113,5 @@ void	ft_bench(t_strat strat, t_stats stats)
 	write(2, "[bench] total_ops: ", 19);
 	ft_putnbr_fd(total_ops, 2);
 	write(2, "\n", 1);
-	display_op_count(stats);	
+	display_op_count(stats);
 }

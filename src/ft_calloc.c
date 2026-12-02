@@ -21,10 +21,9 @@ static void	ft_bzero(void *s, size_t n)
 		*str++ = 0;
 }
 
-
 void	*ft_calloc(size_t nmemb, size_t size)
 {
-	char			*buf;
+	char	*buf;
 
 	if (nmemb == 0 || size == 0)
 	{
@@ -42,4 +41,3 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	ft_bzero(buf, (nmemb * size));
 	return (buf);
 }
-

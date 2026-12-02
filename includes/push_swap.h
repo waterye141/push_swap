@@ -18,7 +18,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-typedef uint64_t __attribute__((may_alias, aligned(1)))	u64;
+typedef uint64_t	__attribute__((may_alias, aligned(1))) u64;
 
 # ifndef SPLIT_MAX_PCT
 #  define SPLIT_MAX_PCT 63
@@ -119,9 +119,9 @@ typedef struct s_machine
 
 typedef struct s_move
 {
-	ssize_t				cost;
-	ssize_t				distance_a;
-	ssize_t				distance_b;
+	ssize_t			cost;
+	ssize_t			distance_a;
+	ssize_t			distance_b;
 }					t_move;
 
 // init and stack operations
@@ -181,14 +181,16 @@ void				medium_sort(t_machine *machine);
 void				complex_sort(t_machine *machine);
 
 // turk functionalities
-size_t				ft_target_desc(t_machine *machine, size_t imax, int32_t val);
+size_t				ft_target_desc(t_machine *machine, size_t imax,
+						int32_t val);
 size_t				ft_target_asc(t_machine *machine, size_t imin, int32_t val);
 void				ft_rot_a(t_machine *machine, int32_t distance);
 void				ft_rot_b(t_machine *machine, int32_t distance);
-void				ft_apply_rot(t_machine *machine, int32_t distance_a, int32_t distance_b);
+void				ft_apply_rot(t_machine *machine, int32_t distance_a,
+						int32_t distance_b);
 void				ft_sort_three(t_machine *machine);
-t_move 				ft_best_move(t_machine* machine, size_t imax);
-void				ft_apply_simple(t_machine* machine);
+t_move				ft_best_move(t_machine *machine, size_t imax);
+void				ft_apply_simple(t_machine *machine);
 
 // benchmarking
 void				ft_bench(t_strat strat, t_stats stats);

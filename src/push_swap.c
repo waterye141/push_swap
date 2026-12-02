@@ -14,7 +14,7 @@
 #include <stdio.h>
 
 static void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
-					 t_machine *machine)
+		t_machine *machine)
 {
 	if (ctx)
 	{
@@ -62,7 +62,7 @@ int	main(int ac, const char **av)
 	{
 		stack_a = stack_init(ctx);
 		if (!ft_init_machine(machine, stack_a, stack_b, ctx))
-			return 0;
+			return (0);
 		strat_selector(machine, ctx);
 		free_all(&stack_a, &stack_b, ctx, machine);
 		exit(EXIT_SUCCESS);

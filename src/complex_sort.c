@@ -25,7 +25,7 @@ static void	set_split_locs(t_loc src, t_split *sp)
 	}
 	else if (src == BOTTOM_A)
 	{
-		sp->min.loc = BOTTOM_B; 
+		sp->min.loc = BOTTOM_B;
 		sp->mid.loc = TOP_B;
 	}
 	else if (src == BOTTOM_B)
