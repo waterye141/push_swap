@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/02 10:23:29 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:11:30 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,9 @@ int	main(int ac, const char **av)
 		stack_a = stack_init(ctx);
 		if (!ft_init_machine(machine, stack_a, stack_b, ctx))
 			return 0;
-		strat_selector(machine, ctx);
+
+		
+		ft_apply_medium(machine, 0);
 		ft_print_ops(&machine->stats);
 		free_all(&stack_a, &stack_b, ctx, machine);
 		free(ctx->arr);

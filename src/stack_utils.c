@@ -6,11 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:53:46 by aboughad          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/01 19:03:08 by aboughad         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/01 22:10:47 by albaz            ###   ########.fr       */
->>>>>>> b1f920f (fix: stop decreasing ctx->size when iterating)
+/*   Updated: 2026/12/02 13:11:37 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

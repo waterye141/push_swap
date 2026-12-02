@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 22:53:15 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/01 20:21:21 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/01 21:14:16 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static void	ft_try(t_move *move, ssize_t cost, ssize_t da, ssize_t db)
 	}
 }
 
-static t_move	ft_eval_cost(t_machine *machine, size_t index, size_t target)
+t_move	ft_eval_cost(t_machine *machine, size_t index, size_t target)
 {
 	ssize_t	ia;
 	ssize_t	tb;

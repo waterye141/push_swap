@@ -6,7 +6,11 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/12/02 10:11:35 by aboughad         ###   ########.fr       */
+=======
+/*   Updated: 2026/12/01 21:58:17 by albaz            ###   ########.fr       */
+>>>>>>> 09860b5 (feat: finish meadium startegy (chunk sort with greedy insertion))
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -181,5 +185,10 @@ void				ft_apply_rot(t_machine *machine, int32_t distance_a, int32_t distance_b)
 void				ft_sort_three(t_machine *machine);
 t_move 				ft_best_move(t_machine* machine, size_t imax);
 void				ft_apply_simple(t_machine* machine);
+t_move				ft_eval_cost(t_machine *machine, size_t index, size_t target);
+ssize_t				ft_mod(ssize_t a, ssize_t b);
+
+// windowed greedy insertion
+void ft_apply_medium(t_machine *machine, int32_t control);
 
 #endif

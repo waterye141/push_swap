@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 23:25:20 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/01 13:47:44 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/01 21:57:54 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static size_t	ft_index_of_max(t_stack *stack)
 	return (best);
 }
 
-static ssize_t	ft_mod(ssize_t a, ssize_t b)
+ssize_t	ft_mod(ssize_t a, ssize_t b)
 {
 	return (((a % b) + b) % b);
 }
