@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:53:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/01 16:53:20 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:03:08 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,14 +16,17 @@ void	free_stack(t_stack **stack)
 {
 	t_node	*node;
 
-	while ((*stack)->size)
+	if (*stack)
 	{
-		node = (*stack)->head;
-		(*stack)->head = (*stack)->head->next;
-		free(node);
-		(*stack)->size--;
+		while ((*stack)->size)
+		{
+			node = (*stack)->head;
+			(*stack)->head = (*stack)->head->next;
+			free(node);
+			(*stack)->size--;
+		}
+		free(*stack);
 	}
-	free(*stack);
 }
 
 void	push_stack(t_stack **stack, t_node *node)

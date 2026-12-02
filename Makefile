@@ -1,7 +1,7 @@
 NAME     := push_swap
 
 CC       := cc
-CFLAGS   := -Wall -Wextra -Werror -g -fsanitize=address,undefined
+CFLAGS   := -Wall -Wextra -Werror -g #-fsanitize=address,undefined
 INCLUDES := -I includes
 
 SRCS     := src/push_swap.c \
@@ -19,7 +19,8 @@ SRCS     := src/push_swap.c \
             src/ft_stats_utils.c \
 			src/complex_sort.c \
 			src/complex_sort_utils.c \
-			src/adaptive_sort.c
+			src/adaptive_sort.c \
+			src/ft_calloc.c
 
 OBJS     := $(SRCS:.c=.o)
 
