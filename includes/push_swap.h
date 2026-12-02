@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/02 16:48:09 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/02 17:23:15 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,18 +173,21 @@ void				simple_sort(t_machine *machine);
 void				medium_sort(t_machine *machine);
 void				complex_sort(t_machine *machine);
 
-// turk functionalities
+// sort utils
 void	ft_apply_rot(t_machine *m, ssize_t da, ssize_t db);
-void	ft_apply_simple(t_machine* machine);
 int32_t	ft_value(int32_t value, uint8_t is_descending);
 ssize_t	ft_distance(size_t i, size_t size);
 size_t	ft_cost(ssize_t distance_a, ssize_t distance_b);
 void	ft_push_cheapest(t_machine *machine, uint8_t to_b);
 size_t	ft_target(t_stack *stack, int32_t value, uint8_t desc);
 void	ft_sort_three(t_machine *machine);
+uint8_t	ft_push_window(t_machine *machine, int32_t lo, int32_t hi);
+t_move	ft_eval(t_machine *machine, size_t i, uint8_t to_b);
+void	ft_try(t_machine *machine, size_t i, uint8_t to_b, t_move *best);
+void	ft_finish(t_machine *machine, t_move *best, uint8_t to_b);
 
-
-// windowed greedy insertion
-void ft_apply_medium(t_machine *machine, int32_t control);
+// sort functions
+void	ft_simple_sort(t_machine* machine);
+void 	ft_medium_sort(t_machine *machine, int32_t control);
 
 #endif

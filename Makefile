@@ -1,7 +1,8 @@
 NAME     := push_swap
 
 CC       := cc
-CFLAGS   := -Wall -Wextra -Werror -g -fsanitize=address,undefined
+CFLAGS   := -Wall -Wextra -Werror -g
+
 INCLUDES := -I includes
 
 SRCS     := src/push_swap.c \
@@ -17,15 +18,14 @@ SRCS     := src/push_swap.c \
             src/ft_machine_utils.c \
             src/ft_normalize.c \
             src/ft_stats_utils.c \
-            src/greedy_insertion/ft_apply_simple.c \
-            src/greedy_insertion/ft_sort_three.c \
-            src/greedy.c
-            #src/windowed-greedy-insertion/ft_apply_medium.c
-            # src/simple.c \
-            # src/medium.c \
-            # src/complex.c \
-            # src/adaptive.c \
-            # src/bench.c
+            src/greedy_utils/ft_apply_rot.c \
+            src/greedy_utils/ft_cost.c \
+            src/greedy_utils/ft_push_cheapest.c \
+            src/greedy_utils/ft_push_window.c \
+            src/greedy_utils/ft_sort_three.c \
+            src/greedy_utils/ft_target.c \
+            src/sort/ft_simple_sort.c \
+            src/sort/ft_medium_sort.c
 
 OBJS     := $(SRCS:.c=.o)
 

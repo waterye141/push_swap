@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_apply_simple.c                                  :+:      :+:    :+:   */
+/*   ft_simple_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 23:25:20 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/02 15:45:11 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/02 17:19:24 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void ft_apply_simple(t_machine* machine)
+void ft_simple_sort(t_machine* machine)
 {
 	if (machine->a->size <= 1)
 		return;

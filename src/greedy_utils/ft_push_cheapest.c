@@ -6,13 +6,13 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:41:51 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/02 16:47:58 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/02 17:23:02 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static t_move	ft_eval(t_machine *machine, size_t i, uint8_t to_b)
+t_move	ft_eval(t_machine *machine, size_t i, uint8_t to_b)
 {
 	t_stack	*from;
 	t_stack	*to;
@@ -32,7 +32,7 @@ static t_move	ft_eval(t_machine *machine, size_t i, uint8_t to_b)
 	return (move);
 }
 
-static void	ft_try(t_machine *machine, size_t i, uint8_t to_b, t_move *best)
+void	ft_try(t_machine *machine, size_t i, uint8_t to_b, t_move *best)
 {
 	t_move	cur;
 
@@ -41,7 +41,7 @@ static void	ft_try(t_machine *machine, size_t i, uint8_t to_b, t_move *best)
 		*best = cur;
 }
 
-static void	ft_finish(t_machine *machine, t_move *best, uint8_t to_b)
+void	ft_finish(t_machine *machine, t_move *best, uint8_t to_b)
 {
 	if (to_b)
 	{
