@@ -6,20 +6,20 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:01:33 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/02 17:23:44 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/02 18:41:36 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static uint64_t isqrt_up(uint64_t n)
+static uint64_t	isqrt_up(uint64_t n)
 {
-    uint64_t r;
+	uint64_t	r;
 
-    r = 0;
-    while (r * r < n)
-        r++;
-    return (r);
+	r = 0;
+	while (r * r < n)
+		r++;
+	return (r);
 }
 
 void	ft_medium_sort(t_machine *m, int32_t control)
