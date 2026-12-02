@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 22:28:23 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/01 14:14:04 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/02 18:34:59 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,17 +20,14 @@ static void	ft_sort_two(t_machine *machine)
 
 void	ft_sort_three(t_machine *machine)
 {
-	int32_t	x;
-	int32_t	y;
-	int32_t	z;
+	const int32_t	x = ft_stack_at(machine->a, 0)->value;
+	const int32_t	y = ft_stack_at(machine->a, 1)->value;
+	const int32_t	z = ft_stack_at(machine->a, 2)->value;
 
 	if (machine->a->size < 2)
 		return ;
 	if (machine->a->size == 2)
 		return (ft_sort_two(machine));
-	x = ft_stack_at(machine->a, 0)->value;
-	y = ft_stack_at(machine->a, 1)->value;
-	z = ft_stack_at(machine->a, 2)->value;
 	if (x < y && y < z)
 		return ;
 	if (x > y && y > z)

@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:12:16 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/02 17:23:51 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/02 18:32:33 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,8 @@ static int	ft_in_window(t_stack *stack, size_t i, int32_t lo, int32_t hi)
 	return (v >= lo && v < hi);
 }
 
-static void	ft_scan_window(t_machine *machine, int32_t lo, int32_t hi, t_move *best)
+static void	ft_scan_window(t_machine *machine, int32_t lo, int32_t hi,
+		t_move *best)
 {
 	size_t	size;
 	size_t	k;
