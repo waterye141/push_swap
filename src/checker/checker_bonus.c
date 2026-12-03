@@ -1,0 +1,98 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   checker_bonus.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 10:37:24 by aboughad          #+#    #+#             */
+/*   Updated: 2026/12/03 17:37:21 by aboughad         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap_bonus.h"
+#include <stdlib.h>
+#include <unistd.h>
+
+static uint8_t	ft_strcmp(const char *s1, const char *s2)
+{
+	while (*s1 || *s2)
+	{
+		if (*s1 != *s2)
+			return (1);
+		s1++;
+		s2++;
+	}
+	return (0);
+}
+
+static uint8_t	exec_instruct(char *instruct, t_machine *machine)
+{
+	if (!ft_strcmp(instruct, "sa\n"))
+		return (ft_machine_apply(machine, SA));
+	if (!ft_strcmp(instruct, "sb\n"))
+		return (ft_machine_apply(machine, SB));
+	if (!ft_strcmp(instruct, "ss\n"))
+		return (ft_machine_apply(machine, SS));
+	if (!ft_strcmp(instruct, "pa\n"))
+		return (ft_machine_apply(machine, PA));
+	if (!ft_strcmp(instruct, "pb\n"))
+		return (ft_machine_apply(machine, PB));
+	if (!ft_strcmp(instruct, "ra\n"))
+		return (ft_machine_apply(machine, RA));
+	if (!ft_strcmp(instruct, "rb\n"))
+		return (ft_machine_apply(machine, RB));
+	if (!ft_strcmp(instruct, "rr\n"))
+		return (ft_machine_apply(machine, RR));
+	if (!ft_strcmp(instruct, "rra\n"))
+		return (ft_machine_apply(machine, RRA));
+	if (!ft_strcmp(instruct, "rrb\n"))
+		return (ft_machine_apply(machine, RRB));
+	if (!ft_strcmp(instruct, "rrr\n"))
+		return (ft_machine_apply(machine, RRR));
+	return (0);
+}
+
+static void	check_exec(t_machine *machine, char *instruct)
+{
+	while (instruct)
+	{
+		if (!exec_instruct(instruct, machine))
+		{
+			free(instruct);
+			write(2, "Error\n", 6);
+			exit(EXIT_FAILURE);
+		}
+		free(instruct);
+		instruct = get_next_line(0);
+	}
+	free(instruct);
+}
+
+int	main(int ac, const char **av)
+{
+	t_context	*ctx;
+	t_stack		*stack_a;
+	t_stack		*stack_b;
+	t_machine	*machine;
+	char		*instruct;
+
+	machine = ft_calloc(1, sizeof(t_machine));
+	ctx = ft_calloc(1, sizeof(t_context));
+	if (!ft_init_context(ctx) || !ft_parser(++av, ac, ctx)
+		|| !ft_validator(ctx))
+	{
+		write(2, "Error\n", 6);
+		exit(EXIT_FAILURE);
+	}
+	stack_a = stack_init(ctx);
+	stack_b = ft_calloc(1, sizeof(t_stack));
+	ft_init_machine(machine, stack_a, stack_b, ctx);
+	instruct = get_next_line(0);
+	check_exec(machine, instruct);
+	if (!ft_machine_is_sorted(machine))
+		write(1, "KO\n", 3);
+	else
+		write(1, "OK\n", 3);
+	exit(EXIT_SUCCESS);
+}
