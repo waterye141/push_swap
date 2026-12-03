@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:58:48 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/03 17:48:14 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:09:20 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static uint8_t	is_effective(t_machine *machine, t_op op)
         return machine->a->size > 1;
     if (op == RB || op == RRB)
         return machine->b->size > 1;
-    return (machine->a->size > 1 || machine->b->size > 1);
+    return (machine->a->size > 1 && machine->b->size > 1);
 }
 
 

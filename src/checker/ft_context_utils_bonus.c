@@ -6,13 +6,13 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:33:57 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/03 17:14:42 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:13:48 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap_bonus.h"
 
-uint8_t	ft_init_context(t_context *context)
+uint8_t	init_context(t_context *context)
 {
 	context->capacity = 64;
 	context->size = 0;

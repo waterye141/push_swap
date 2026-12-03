@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:53:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/03 15:57:00 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 18:39:05 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ static t_node	*ft_lstnew(int32_t content)
 {
 	t_node	*node;
 
-	node = malloc(sizeof(t_node));
+	node = ft_calloc(1, sizeof(t_node));
 	if (!node)
 		return (NULL);
 	node->value = content;
@@ -83,7 +83,7 @@ t_stack	*stack_init(t_context *ctx)
 	t_node	*node;
 	size_t	size;
 
-	stack_a = malloc(sizeof(t_stack));
+	stack_a = ft_calloc(1, sizeof(t_stack));
 	if (!stack_a)
 		return (NULL);
 	stack_a->head = NULL;

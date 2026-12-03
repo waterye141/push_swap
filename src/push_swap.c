@@ -6,14 +6,13 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/03 16:21:07 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 18:55:00 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
-static void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
+void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
 		t_machine *machine)
 {
 	if (ctx)
@@ -23,8 +22,11 @@ static void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
 		free(ctx);
 	}
 	if (machine)
+	{
+		free(machine->stats.ops);
 		free(machine);
-	if (*stack_a)
+	}
+	if (stack_a && *stack_a)
 		free_stack(stack_a);
 	if (*stack_b)
 		free_stack(stack_b);
@@ -52,9 +54,11 @@ int	main(int ac, const char **av)
 	t_stack		*stack_b;
 	t_machine	*machine;
 
-	ctx = malloc(sizeof(t_context));
-	machine = malloc(sizeof(t_machine));
-	stack_b = malloc(sizeof(t_stack));
+	if (ac < 2)
+		return (0);
+	ctx = ft_calloc(1, sizeof(t_context));
+	machine = ft_calloc(1, sizeof(t_machine));
+	stack_b = ft_calloc(1, sizeof(t_stack));
 	if (!ctx || !machine)
 		return (1);
 	if (ft_init_context(ctx) && ft_parser(++av, ac, ctx) && ft_validator(ctx)
@@ -68,6 +72,6 @@ int	main(int ac, const char **av)
 		exit(EXIT_SUCCESS);
 	}
 	write(2, "Error\n", 6);
-	free_all(&stack_a, &stack_b, ctx, machine);
+	free_all(NULL, &stack_b, ctx, machine);
 	exit(EXIT_FAILURE);
 }

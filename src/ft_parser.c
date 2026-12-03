@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:10:53 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/03 16:14:32 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 18:54:27 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,8 +107,6 @@ uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
 {
 	int32_t	i;
 
-	if (ac <= 1)
-		return (0);
 	i = 0;
 	while (i < ac - 1)
 	{
