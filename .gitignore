@@ -4,5 +4,4 @@ tests/*
 push_swap
 *.o
 *.txt
-checker
 checker_linux
