@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 17:00:56 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/01 13:33:03 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 16:04:10 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ uint8_t	ft_stats_push_op(t_stats *stats, t_op op)
 static void	ft_op_name(t_op op, char out[4])
 {
 	const char	*names[COUNT] = {"sa", "sb", "ss", "pa", "pb", "ra", "rb", "rr",
-			"rra", "rrb", "rrr"};
+		"rra", "rrb", "rrr"};
 	size_t		i;
 
 	i = 0;

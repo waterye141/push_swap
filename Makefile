@@ -13,15 +13,14 @@ SRCS     := src/push_swap.c \
 			src/stack_utils.c \
 			src/swap_ops.c \
 			src/push_ops.c \
+			src/ft_machine_func.c \
             src/rotations_ops.c \
             src/reverse_rotations_ops.c \
             src/ft_machine_utils.c \
             src/ft_normalize.c \
             src/ft_stats_utils.c \
             src/greedy_utils/ft_apply_rot.c \
-            src/greedy_utils/ft_cost.c \
-            src/greedy_utils/ft_push_cheapest.c \
-            src/greedy_utils/ft_push_window.c \
+            src/greedy_utils/ft_push_chunk.c \
             src/greedy_utils/ft_sort_three.c \
             src/greedy_utils/ft_target.c \
             src/sort/ft_simple_sort.c \

@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:10:53 by albaz             #+#    #+#             */
-/*   Updated: 2026/11/27 12:35:11 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 16:03:04 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ static uint8_t	ft_atoi(const char **str, int32_t *out)
 static uint8_t	ft_match(const char **str, const uint64_t word)
 {
 	const char	*anchor = *str;
-	u64			str_word;
+	t_u64		str_word;
 	ptrdiff_t	len;
 
 	while (*anchor && *anchor ^ 32u)
@@ -52,7 +52,7 @@ static uint8_t	ft_match(const char **str, const uint64_t word)
 	len = anchor - *str;
 	if (len == 0 || len > 8)
 		return (0);
-	str_word = *(u64 *)(*str) & (-1ULL >> (64 - len * 8));
+	str_word = *(t_u64 *)(*str) & (-1ULL >> (64 - len * 8));
 	if (str_word == 0x68636E6562 || str_word == word)
 	{
 		*str += len;
@@ -64,7 +64,7 @@ static uint8_t	ft_match(const char **str, const uint64_t word)
 static uint8_t	ft_extract_flag(const char **s, t_context *out)
 {
 	const uint64_t	names[4] = {0x656C706D6973, 0x6D756964656D,
-			0x78656C706D6F63, 0x6576697470616461};
+		0x78656C706D6F63, 0x6576697470616461};
 	const int		strats[4] = {SIMPLE, MEDIUM, COMPLEX, ADAPTIVE};
 	int32_t			i;
 

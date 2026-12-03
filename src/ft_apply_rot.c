@@ -1,31 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_simple_sort.c                                   :+:      :+:    :+:   */
+/*   ft_apply_rot.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 23:25:20 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/02 17:19:24 by albaz            ###   ########.fr       */
+/*   Created: 2026/12/02 16:40:04 by albaz             #+#    #+#             */
+/*   Updated: 2026/12/03 15:29:41 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void ft_simple_sort(t_machine* machine)
+static void	ft_rep(t_machine *m, int op, ssize_t n)
 {
-	if (machine->a->size <= 1)
-		return;
-	if (machine->a->size <= 3)
-	{
-		ft_sort_three(machine);
-		return;
-	}
-	ft_machine_apply(machine, PB);
-	while (machine->a->size > 3)
-		ft_push_cheapest(machine, 1);
-	ft_sort_three(machine);
-	while (machine->b->size > 0)
-		ft_push_cheapest(machine, 0);
-	ft_apply_rot(machine, ft_distance(ft_target(machine->a, -1, 0), machine->a->size), 0);
+	while (n-- > 0)
+		ft_machine_apply(m, op);
+}
+
+void	ft_apply_rot(t_machine *m, ssize_t da, ssize_t db)
+{
+	ft_rep(m, RA, da);
+	ft_rep(m, RRA, -da);
+	ft_rep(m, RB, db);
+	ft_rep(m, RRB, -db);
 }

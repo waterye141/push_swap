@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:46:28 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/01 18:47:51 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:57:27 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,9 @@ static void	ft_bzero(void *s, size_t n)
 		*str++ = 0;
 }
 
-
 void	*ft_calloc(size_t nmemb, size_t size)
 {
-	char			*buf;
+	char	*buf;
 
 	if (nmemb == 0 || size == 0)
 	{
@@ -42,4 +41,3 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	ft_bzero(buf, (nmemb * size));
 	return (buf);
 }
-

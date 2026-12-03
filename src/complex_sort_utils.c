@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:34:50 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/01 17:08:20 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/03 16:10:22 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	move_from_to(t_machine *machine, t_loc from, t_loc to)
 {
 	if (from == to)
 		return ;
-	if (from == BOTTOM_A) 
+	if (from == BOTTOM_A)
 		ft_machine_apply(machine, RRA);
 	if (from == BOTTOM_B)
 		ft_machine_apply(machine, RRB);
@@ -40,7 +40,7 @@ void	move_from_to(t_machine *machine, t_loc from, t_loc to)
 		ft_machine_apply(machine, PB);
 	if (!is_in_a(from) && is_in_a(to))
 		ft_machine_apply(machine, PA);
-	if (to == BOTTOM_A) 
+	if (to == BOTTOM_A)
 		ft_machine_apply(machine, RA);
 	if (to == BOTTOM_B)
 		ft_machine_apply(machine, RB);

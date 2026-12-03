@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/02 18:40:52 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 16:09:42 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <stdio.h>
 
 static void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
-					 t_machine *machine)
+		t_machine *machine)
 {
 	if (ctx)
 	{
@@ -29,20 +29,6 @@ static void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
 	if (*stack_b)
 		free_stack(stack_b);
 }
-
-// static void	strat_selector(t_machine *machine, t_context *ctx)
-// {
-// 	if (ctx->has_bench)
-// 		close(1);
-// 	if (ctx->strategy == SIMPLE)
-// 		ft_apply_simple(machine);
-// 	else if (ctx->strategy == MEDIUM)
-// 		printf("medium");
-// 	else if (ctx->strategy == COMPLEX)
-// 		complex_sort(machine);
-// 	else
-// 		adaptive_sort(machine, ctx);
-// }
 
 int	main(int ac, const char **av)
 {
@@ -61,11 +47,9 @@ int	main(int ac, const char **av)
 	{
 		stack_a = stack_init(ctx);
 		if (!ft_init_machine(machine, stack_a, stack_b, ctx))
-			return 0;
-
-		ft_medium_sort(machine, 1);
+			return (0);
+		ft_medium_sort(machine);
 		ft_print_ops(&machine->stats);
-		
 		free_all(&stack_a, &stack_b, ctx, machine);
 		return (0);
 	}

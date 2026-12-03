@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/02 17:23:15 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 15:54:09 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-typedef uint64_t __attribute__((may_alias, aligned(1)))	u64;
+typedef uint64_t __attribute__((may_alias, aligned(1)))	t_u64;
 
 typedef enum e_strat
 {
@@ -109,13 +109,6 @@ typedef struct s_machine
 	t_stats			stats;
 }					t_machine;
 
-typedef struct s_move
-{
-	ssize_t				from;
-	ssize_t				to;
-	size_t				cost;
-}					t_move;
-
 // init and stack operations
 void				*ft_calloc(size_t nmemb, size_t size);
 float				ft_compute_disorder(t_context *ctx);
@@ -153,7 +146,7 @@ uint8_t				reverse_rotate_stack(t_stack **stack_a, t_stack **stack_b);
 uint8_t				ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
 						t_context *ctx);
 t_node				*ft_stack_at(t_stack *stack, size_t index);
-void				ft_machine_apply(t_machine *machine, t_op);
+void				ft_machine_apply(t_machine *machine, t_op op);
 void				ft_machine_undo(t_machine *machine, int32_t k);
 uint8_t				ft_machine_is_sorted(t_machine *machine);
 
@@ -169,25 +162,19 @@ void				move_from_to(t_machine *machine, t_loc from, t_loc to);
 
 // adaptive sort
 void				adaptive_sort(t_machine *machine, t_context *ctx);
-void				simple_sort(t_machine *machine);
-void				medium_sort(t_machine *machine);
 void				complex_sort(t_machine *machine);
 
 // sort utils
-void	ft_apply_rot(t_machine *m, ssize_t da, ssize_t db);
-int32_t	ft_value(int32_t value, uint8_t is_descending);
-ssize_t	ft_distance(size_t i, size_t size);
-size_t	ft_cost(ssize_t distance_a, ssize_t distance_b);
-void	ft_push_cheapest(t_machine *machine, uint8_t to_b);
-size_t	ft_target(t_stack *stack, int32_t value, uint8_t desc);
-void	ft_sort_three(t_machine *machine);
-uint8_t	ft_push_window(t_machine *machine, int32_t lo, int32_t hi);
-t_move	ft_eval(t_machine *machine, size_t i, uint8_t to_b);
-void	ft_try(t_machine *machine, size_t i, uint8_t to_b, t_move *best);
-void	ft_finish(t_machine *machine, t_move *best, uint8_t to_b);
+void				ft_apply_rot(t_machine *m, ssize_t da, ssize_t db);
+int32_t				ft_value(int32_t value, uint8_t is_descending);
+ssize_t				ft_distance(size_t i, size_t size);
+size_t				ft_target(t_stack *stack, int32_t value, uint8_t desc);
+void				ft_sort_three(t_machine *machine);
+uint8_t				ft_push_chunk(t_machine *m, int32_t lo, int32_t hi);
+void				ft_pull_back(t_machine *m);
 
 // sort functions
-void	ft_simple_sort(t_machine* machine);
-void 	ft_medium_sort(t_machine *machine, int32_t control);
+void				ft_simple_sort(t_machine *machine);
+void				ft_medium_sort(t_machine *machine);
 
 #endif

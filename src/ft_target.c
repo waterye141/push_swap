@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:42:38 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/02 18:32:53 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 15:35:33 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,64 +14,60 @@
 
 static size_t	ft_find_max(t_stack *stack, uint8_t desc)
 {
-	t_node	*node;
 	size_t	i;
-	size_t	imax;
+	size_t	max_i;
 	int32_t	max_key;
-	int32_t	key;
 
-	node = ft_stack_at(stack, 0);
-	imax = 0;
-	max_key = ft_value(node->value, desc);
+	max_i = 0;
+	max_key = INT32_MIN;
 	i = 0;
 	while (i < stack->size)
 	{
-		key = ft_value(node->value, desc);
-		if (key > max_key)
+		if (ft_value(ft_stack_at(stack, i)->value, desc) > max_key)
 		{
-			max_key = key;
-			imax = i;
+			max_key = ft_value(ft_stack_at(stack, i)->value, desc);
+			max_i = i;
 		}
-		node = node->next;
 		i++;
 	}
-	return (imax);
+	return (max_i);
 }
 
-static size_t	ft_find_best(t_stack *stack, int32_t want, uint8_t desc)
+int32_t	ft_value(int32_t value, uint8_t is_descending)
 {
-	t_node	*node;
-	size_t	i;
-	size_t	best;
-	int32_t	best_key;
-	int32_t	key;
+	if (!is_descending)
+		return (-value);
+	return (value);
+}
 
-	node = ft_stack_at(stack, 0);
-	best = SIZE_MAX;
-	best_key = 0;
-	i = 0;
-	while (i < stack->size)
-	{
-		key = ft_value(node->value, desc);
-		if (key < want && (best == SIZE_MAX || key > best_key))
-		{
-			best = i;
-			best_key = key;
-		}
-		node = node->next;
-		i++;
-	}
-	return (best);
+ssize_t	ft_distance(size_t i, size_t size)
+{
+	if (i > size / 2)
+		return ((ssize_t)i - (ssize_t)size);
+	return ((ssize_t)i);
 }
 
 size_t	ft_target(t_stack *stack, int32_t value, uint8_t desc)
 {
-	size_t	best;
+	size_t	i;
+	size_t	best_i;
+	int32_t	key;
+	int32_t	best_key;
 
-	if (stack->size == 0)
-		return (0);
-	best = ft_find_best(stack, ft_value(value, desc), desc);
-	if (best == SIZE_MAX)
+	best_i = SIZE_MAX;
+	best_key = INT32_MIN;
+	i = 0;
+	while (i < stack->size)
+	{
+		key = ft_value(ft_stack_at(stack, i)->value, desc);
+		if (key < ft_value(value, desc) && key > best_key)
+		{
+			best_key = key;
+			best_i = i;
+		}
+		i++;
+	}
+	if (best_i == SIZE_MAX)
 		return (ft_find_max(stack, desc));
-	return (best);
+	return (best_i);
 }
