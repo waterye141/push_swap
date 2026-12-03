@@ -19,22 +19,28 @@ SRCS     := src/push_swap.c \
             src/ft_machine_utils.c \
             src/ft_normalize.c \
             src/ft_stats_utils.c \
-            src/greedy_utils/ft_apply_rot.c \
-            src/greedy_utils/ft_push_chunk.c \
-            src/greedy_utils/ft_sort_three.c \
-            src/greedy_utils/ft_target.c \
-            src/sort/ft_simple_sort.c \
-            src/sort/ft_medium_sort.c
+			src/complex_sort.c \
+			src/complex_sort_utils.c \
+			src/adaptive_sort.c \
+			src/ft_calloc.c \
+			src/bench.c \
+            src/bench_utils.c \
+            src/ft_medium_sort.c \
+            src/ft_simple_sort.c \
+            src/ft_apply_rot.c \
+            src/ft_push_chunk.c \
+            src/ft_sort_three.c \
+            src/ft_target.c \
 
 OBJS     := $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
-
 %.o: %.c includes/push_swap.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 clean:
 	rm -f $(OBJS)

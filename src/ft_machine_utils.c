@@ -6,13 +6,13 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:58:48 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/03 16:01:05 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 16:17:21 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	ft_mutate(t_machine *machine, t_op op)
+void	ft_mutate(t_machine *machine, t_op op)
 {
 	if (op == SA)
 		swap_a(&machine->a);

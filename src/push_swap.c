@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/03 16:09:42 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 16:21:07 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,21 @@ static void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
 		free_stack(stack_b);
 }
 
+static void	strat_selector(t_machine *machine, t_context *ctx)
+{
+	if (ctx->strategy == SIMPLE)
+		ft_simple_sort(machine);
+	else if (ctx->strategy == MEDIUM)
+		ft_medium_sort(machine);
+	else if (ctx->strategy == COMPLEX)
+		complex_sort(machine);
+	else
+		adaptive_sort(machine, ctx);
+	ft_print_ops(&machine->stats);
+	if (ctx->has_bench)
+		ft_bench(ctx->strategy, machine->stats);
+}
+
 int	main(int ac, const char **av)
 {
 	t_context	*ctx;
@@ -48,12 +63,11 @@ int	main(int ac, const char **av)
 		stack_a = stack_init(ctx);
 		if (!ft_init_machine(machine, stack_a, stack_b, ctx))
 			return (0);
-		ft_medium_sort(machine);
-		ft_print_ops(&machine->stats);
+		strat_selector(machine, ctx);
 		free_all(&stack_a, &stack_b, ctx, machine);
-		return (0);
+		exit(EXIT_SUCCESS);
 	}
 	write(2, "Error\n", 6);
 	free_all(&stack_a, &stack_b, ctx, machine);
-	return (1);
+	exit(EXIT_FAILURE);
 }

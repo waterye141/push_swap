@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:59:03 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/03 16:04:24 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 16:16:58 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,32 +29,6 @@ static uint8_t	is_effective(t_machine *machine, t_op op)
 	return (machine->a->size > 1 || machine->b->size > 1);
 }
 
-static void	ft_mutate(t_machine *machine, t_op op)
-{
-	if (op == SA)
-		swap_a(&machine->a);
-	else if (op == SB)
-		swap_b(&machine->b);
-	else if (op == PA)
-		push_a(&machine->a, &machine->b);
-	else if (op == PB)
-		push_b(&machine->b, &machine->a);
-	else if (op == RA)
-		rotate_a(&machine->a);
-	else if (op == RB)
-		rotate_b(&machine->b);
-	else if (op == RRA)
-		reverse_rotate_a(&machine->a);
-	else if (op == RRB)
-		reverse_rotate_b(&machine->b);
-	else if (op == SS)
-		swap_stack(&machine->a, &machine->b);
-	else if (op == RR)
-		rotate_stack(&machine->a, &machine->b);
-	else if (op == RRR)
-		reverse_rotate_stack(&machine->a, &machine->b);
-}
-
 uint8_t	ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
 		t_context *ctx)
 {
@@ -62,7 +36,7 @@ uint8_t	ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
 	machine->b = b;
 	machine->input = ctx->arr;
 	machine->input_size = ctx->size;
-	if (!ft_init_stats(&machine->stats))
+	if (!ft_init_stats(&machine->stats, ctx))
 		return (0);
 	return (1);
 }

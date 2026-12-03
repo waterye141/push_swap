@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:58:27 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/01 16:54:05 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:17:48 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,26 +14,30 @@
 
 static void	set_split_locs(t_loc src, t_split *sp)
 {
+	sp->min.loc = BOTTOM_A;
+	sp->mid.loc = BOTTOM_B;
 	sp->max.loc = TOP_A;
-	sp->mid.loc = BOTTOM_A;
-	sp->min.loc = BOTTOM_B;
 	if (src == TOP_A)
 	{
-		sp->max.loc = BOTTOM_A;
+		sp->min.loc = BOTTOM_B;
+		sp->mid.loc = BOTTOM_A;
+		sp->max.loc = TOP_B;
+	}
+	else if (src == BOTTOM_A)
+	{
+		sp->min.loc = BOTTOM_B;
 		sp->mid.loc = TOP_B;
 	}
-	if (src == BOTTOM_A)
+	else if (src == BOTTOM_B)
 		sp->mid.loc = TOP_B;
-	if (src == BOTTOM_B)
-		sp->min.loc = TOP_B;
 }
 
 static void	init_splits(t_partition *partition, t_split *sp)
 {
 	set_split_locs(partition->loc, sp);
 	sp->min.lo = partition->lo;
-	sp->mid.lo = partition->lo + partition->size / 3;
-	sp->max.lo = partition->lo + 2 * partition->size / 3;
+	sp->mid.lo = partition->lo + partition->size * SPLIT_MID_PCT / 100;
+	sp->max.lo = partition->lo + partition->size * SPLIT_MAX_PCT / 100;
 	sp->max.size = 0;
 	sp->mid.size = 0;
 	sp->min.size = 0;

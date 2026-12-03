@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/03 15:54:09 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 16:17:42 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,14 @@
 # include <unistd.h>
 
 typedef uint64_t __attribute__((may_alias, aligned(1)))	t_u64;
+
+# ifndef SPLIT_MAX_PCT
+#  define SPLIT_MAX_PCT 63
+# endif
+
+# ifndef SPLIT_MID_PCT
+#  define SPLIT_MID_PCT 25
+# endif
 
 typedef enum e_strat
 {
@@ -151,7 +159,7 @@ void				ft_machine_undo(t_machine *machine, int32_t k);
 uint8_t				ft_machine_is_sorted(t_machine *machine);
 
 // stats functionalities
-uint8_t				ft_init_stats(t_stats *stats);
+uint8_t				ft_init_stats(t_stats *stats, t_context *ctx);
 uint8_t				ft_grow_stats_op_arr(t_stats *stats);
 uint8_t				ft_stats_push_op(t_stats *stats, t_op op);
 void				ft_print_ops(t_stats *stats);
@@ -160,7 +168,7 @@ void				ft_print_ops(t_stats *stats);
 int32_t				loc_value(t_machine *machine, t_loc loc);
 void				move_from_to(t_machine *machine, t_loc from, t_loc to);
 
-// adaptive sort
+// sort utils
 void				adaptive_sort(t_machine *machine, t_context *ctx);
 void				complex_sort(t_machine *machine);
 
@@ -172,9 +180,20 @@ size_t				ft_target(t_stack *stack, int32_t value, uint8_t desc);
 void				ft_sort_three(t_machine *machine);
 uint8_t				ft_push_chunk(t_machine *m, int32_t lo, int32_t hi);
 void				ft_pull_back(t_machine *m);
+void				ft_mutate(t_machine *machine, t_op op);
+
 
 // sort functions
 void				ft_simple_sort(t_machine *machine);
 void				ft_medium_sort(t_machine *machine);
+void				ft_apply_simple(t_machine *machine);
+
+// benchmarking
+void				ft_bench(t_strat strat, t_stats stats);
+void				ft_putnbr_fd(int n, int fd);
+void				display_disorder(float disorder);
+void				display_adaptive(t_stats stats);
+void				display_strat(t_strat strat, t_stats stats);
+void				display_op_count(t_stats stats);
 
 #endif
