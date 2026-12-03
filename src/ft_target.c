@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:42:38 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/03 15:35:33 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 18:07:37 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,26 @@ int32_t	ft_value(int32_t value, uint8_t is_descending)
 	if (!is_descending)
 		return (-value);
 	return (value);
+}
+
+int32_t	ft_calc_cost(ssize_t da, ssize_t db)
+{
+	int32_t	abs_a;
+	int32_t	abs_b;
+
+	abs_a = da;
+	abs_b = db;
+	if (abs_a < 0)
+		abs_a = -abs_a;
+	if (abs_b < 0)
+		abs_b = -abs_b;
+	if ((da > 0 && db > 0) || (da < 0 && db < 0))
+	{
+		if (abs_a > abs_b)
+			return (abs_a);
+		return (abs_b);
+	}
+	return (abs_a + abs_b);
 }
 
 ssize_t	ft_distance(size_t i, size_t size)

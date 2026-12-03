@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/03 16:17:42 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 18:10:18 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,6 +117,14 @@ typedef struct s_machine
 	t_stats			stats;
 }					t_machine;
 
+typedef struct s_candidate
+{
+	size_t			best_b;
+	ssize_t			best_da;
+	ssize_t			best_db;
+	int32_t			best_cost;
+}					t_candidate;
+
 // init and stack operations
 void				*ft_calloc(size_t nmemb, size_t size);
 float				ft_compute_disorder(t_context *ctx);
@@ -181,7 +189,7 @@ void				ft_sort_three(t_machine *machine);
 uint8_t				ft_push_chunk(t_machine *m, int32_t lo, int32_t hi);
 void				ft_pull_back(t_machine *m);
 void				ft_mutate(t_machine *machine, t_op op);
-
+int32_t				ft_calc_cost(ssize_t da, ssize_t db);
 
 // sort functions
 void				ft_simple_sort(t_machine *machine);

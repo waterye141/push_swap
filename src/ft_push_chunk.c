@@ -6,43 +6,96 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:12:16 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/03 16:10:52 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/03 18:08:54 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_pull_back(t_machine *m)
+static int32_t	ft_rotation_cost(ssize_t da, ssize_t db)
+{
+	int32_t	abs_a;
+	int32_t	abs_b;
+
+	abs_a = da;
+	abs_b = db;
+	if (abs_a < 0)
+		abs_a = -abs_a;
+	if (abs_b < 0)
+		abs_b = -abs_b;
+	if ((da > 0 && db > 0) || (da < 0 && db < 0))
+	{
+		if (abs_a > abs_b)
+			return (abs_a);
+		return (abs_b);
+	}
+	return (abs_a + abs_b);
+}
+
+static void	ft_evaluate_candidate(t_machine *m, size_t i, t_candidate *best)
+{
+	size_t	target_a;
+	ssize_t	da;
+	ssize_t	db;
+	int32_t	cost;
+
+	target_a = ft_target(m->a, ft_stack_at(m->b, i)->value, 0);
+	da = ft_distance(target_a, m->a->size);
+	db = ft_distance(i, m->b->size);
+	cost = ft_rotation_cost(da, db);
+	if (cost < best->best_cost)
+	{
+		best->best_cost = cost;
+		best->best_b = i;
+		best->best_da = da;
+		best->best_db = db;
+	}
+}
+
+static void	ft_find_cheapest(t_machine *m, t_candidate *best)
 {
 	size_t	i;
 
+	best->best_cost = INT32_MAX;
+	i = 0;
+	while (i < m->b->size)
+	{
+		ft_evaluate_candidate(m, i, best);
+		i++;
+	}
+}
+
+void	ft_pull_back(t_machine *m)
+{
+	t_candidate	best;
+
 	while (m->b->size > 0)
 	{
-		i = ft_target(m->b, INT32_MAX, 1);
-		ft_apply_rot(m, 0, ft_distance(i, m->b->size));
+		ft_find_cheapest(m, &best);
+		ft_apply_rot(m, best.best_da, best.best_db);
 		ft_machine_apply(m, PA);
 	}
 }
 
 uint8_t	ft_push_chunk(t_machine *m, int32_t lo, int32_t hi)
 {
-	size_t	i;
+	size_t	scan;
+	int32_t	value;
 	int32_t	mid;
 
-	i = 0;
-	while (i < m->a->size)
-	{
-		if (ft_stack_at(m->a, i)->value >= lo && ft_stack_at(m->a,
-				i)->value < hi)
-			break ;
-		i++;
-	}
-	if (i == m->a->size)
-		return (0);
+	scan = m->a->size;
 	mid = lo + (hi - lo) / 2;
-	ft_apply_rot(m, (ssize_t)i, 0);
-	ft_machine_apply(m, PB);
-	if (m->b->size > 1 && ft_stack_at(m->b, 0)->value < mid)
-		ft_machine_apply(m, RB);
+	while (scan--)
+	{
+		value = m->a->head->value;
+		if (value >= lo && value < hi)
+		{
+			ft_machine_apply(m, PB);
+			if (value < mid)
+				ft_machine_apply(m, RB);
+		}
+		else
+			ft_machine_apply(m, RA);
+	}
 	return (1);
 }
