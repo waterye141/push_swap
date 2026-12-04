@@ -150,11 +150,11 @@ The subject fixes the regimes; this is what we run in each one.
 
 | Disorder | Required class | Method used | Why |
 |----------|----------------|-------------|-----|
-| `< 0.2` | O(n²) | `Selection Style Sort` | `[TODO: rationale]` |
-| `0.2 ≤ d < 0.5` | O(n√n) | `Chunk-based sorting` | `[TODO: rationale]` |
-| `≥ 0.5` | O(n log n) | `Three Way Quicksort` | `[TODO: rationale]` |
+| `< 0.2` | O(n²) | Selection Style Sort | Pushing the minimum first leaves the largest on top of b, so the final pas rebuild a in order with no extra work. |
+| `0.2 ≤ d < 0.5` | O(n√n) | Chunk-based sorting | It avoids the O(n²) of selection sort without the recursion and bookkeeping of a full divide-and-conquer sort. The only tuning parameter is the chunk count, so it's easy to experiment with and explain. |
+| `≥ 0.5` | O(n log n) | Three Way Quicksort | Predictable operations independent of input size through the use of recursion |
 
-**Rationale for the thresholds.** The values `0.2` and `0.5` come from the subject. `[TODO: explain what you observed — e.g. at which disorder level each method started to win in our measurements, and what happens right at the boundaries.]`
+**Rationale for the thresholds.** The values `0.2` and `0.5` come from the subject. We have noticed that the complex algorithm performs worse or on par with the simple algorithmat small number or at a low disorder, the real benefits of quicksort for example appears when the half of the stack is unsorted, that means that quicksort theoritically will have to sort 50%+ of the input size compared to 20%. So the disorder and input play a key role in the effeciency of a said algorithm. A simple selection sort is more effective than Radix sort in smaller number for example even if its upper bound is O(n²).
 
 **Complexity argument.**
 
@@ -220,9 +220,62 @@ Both learners reviewed all the code and can explain any part of it. `[TODO: add 
 
 ---
 
+## Bonus: the `checker` program
+ 
+`checker` verifies that a list of operations actually sorts a given stack. It is built with `make bonus` and the bonus code lives in `*_bonus.{c,h}` files.
+ 
+```bash
+./checker <int> <int> <int> ...
+```
+ 
+### How it works
+ 
+1. **Parsing.** The arguments are parsed and validated with the same functions as `push_swap`, and the first argument is the top of stack `a`. With no argument, the program stops and prints nothing.
+2. **Reading.** Operations are read from `stdin` with `get_next_line`, one instruction per line (`\n`-terminated).
+3. **Execution.** Each instruction is **executed immediately** on the stacks, using the same operation functions as `push_swap` (`sa`, `pb`, `rra`, ...). The subject describes reading all instructions first and then executing them, but we do not store them: since the only output is the final verdict, the observable behavior is the same and we avoid allocating a list of instructions.
+4. **Verdict.** At end of input, `ft_machine_is_sorted` checks that stack `a` is sorted in ascending order **and** stack `b` is empty.
+   - `OK\n` on `stdout` if both conditions hold,
+   - `KO\n` on `stdout` otherwise.
+5. **Errors.** `Error\n` is printed on `stderr` for non-integer arguments, values outside the integer range, duplicates, or an unknown / badly formatted instruction. Nothing else is printed before `Error`, so an invalid instruction found after valid ones still yields only `Error`, with all memory freed.
+ 
+### Reusing the push_swap code
+ 
+The stack structure and the operation functions are shared between both programs, so the checker validates the exact same implementation that generates the moves. The checker binary is compiled from _bonus.c files.
+
+### Examples
+ 
+```bash
+$> ./checker 3 2 1 0
+rra
+pb
+sa
+rra
+pa
+OK
+$> ./checker 3 2 1 0
+sa
+rra
+pb
+KO
+$> ./checker 3 2 one 0
+Error
+$> ./checker "" 1
+Error
+ 
+# Used together with push_swap
+$> ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker $ARG
+OK
+```
+ 
+---
+
 ### Coding style && Team organization
 
-`TODO: Talk more about the coding style we followed and enforced on ourselves`
+We have agreed on strict rules when working on this project to guarantee a good organized output from both of us:
+
+- A branch for each feature to minimize merge conflicts.
+- Compile the code with `-fsanitize=adderss,undefined` to catch erros early on.
+- The use of fixed width integer types `stdint` to ensure portability and code readability.
 
 ## Resources
 
