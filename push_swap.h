@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/03 18:52:14 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:37:40 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,8 +126,8 @@ typedef struct s_candidate
 }					t_candidate;
 
 // init and stack operations
-void				free_all(t_stack **a, t_stack **b, t_context *ctx, 
-		t_machine *machine);
+void				free_all(t_stack **a, t_stack **b, t_context *ctx,
+						t_machine *machine);
 void				*ft_calloc(size_t nmemb, size_t size);
 float				ft_compute_disorder(t_context *ctx);
 uint8_t				ft_init_context(t_context *context);

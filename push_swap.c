@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/03 18:55:00 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:49:27 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
 
 static void	strat_selector(t_machine *machine, t_context *ctx)
 {
+	if (ft_machine_is_sorted(machine))
+		return ;
 	if (ctx->strategy == SIMPLE)
 		ft_simple_sort(machine);
 	else if (ctx->strategy == MEDIUM)
