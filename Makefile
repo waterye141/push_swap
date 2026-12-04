@@ -3,48 +3,47 @@ NAME     := push_swap
 CC       := cc
 CFLAGS   := -Wall -Wextra -Werror -g
 
-INCLUDES := -I includes
+SRCS     := push_swap.c \
+            ft_parser.c \
+            ft_validator.c \
+            ft_compute_disorder.c \
+            ft_context_utils.c \
+			stack_utils.c \
+			swap_ops.c \
+			push_ops.c \
+			ft_machine_func.c \
+            rotations_ops.c \
+            reverse_rotations_ops.c \
+            ft_machine_utils.c \
+            ft_normalize.c \
+            ft_stats_utils.c \
+			complex_sort.c \
+			complex_sort_utils.c \
+			adaptive_sort.c \
+			ft_calloc.c \
+			bench.c \
+            bench_utils.c \
+            ft_medium_sort.c \
+            ft_simple_sort.c \
+            ft_apply_rot.c \
+            ft_push_chunk.c \
+            ft_sort_three.c \
+            ft_target.c
 
-SRCS     := src/push_swap.c \
-            src/ft_parser.c \
-            src/ft_validator.c \
-            src/ft_compute_disorder.c \
-            src/ft_context_utils.c \
-			src/stack_utils.c \
-			src/swap_ops.c \
-			src/push_ops.c \
-			src/ft_machine_func.c \
-            src/rotations_ops.c \
-            src/reverse_rotations_ops.c \
-            src/ft_machine_utils.c \
-            src/ft_normalize.c \
-            src/ft_stats_utils.c \
-			src/complex_sort.c \
-			src/complex_sort_utils.c \
-			src/adaptive_sort.c \
-			src/ft_calloc.c \
-			src/bench.c \
-            src/bench_utils.c \
-            src/ft_medium_sort.c \
-            src/ft_simple_sort.c \
-            src/ft_apply_rot.c \
-            src/ft_push_chunk.c \
-            src/ft_sort_three.c \
-            src/ft_target.c
-
-BONUS_SRCS :=	src/checker/checker_bonus.c \
-				src/checker/ft_calloc_bonus.c \
-				src/checker/ft_context_utils_bonus.c \
-				src/checker/ft_machine_utils_bonus.c \
-				src/checker/ft_parser_bonus.c \
-				src/checker/ft_stack_utils_bonus.c \
-				src/checker/ft_validator_bonus.c \
-				src/checker/get_next_line_bonus.c \
-				src/checker/get_next_line_utils_bonus.c \
-				src/checker/swap_ops_bonus.c \
-				src/checker/push_ops_bonus.c \
-				src/checker/reverse_rotations_ops_bonus.c \
-				src/checker/rotations_ops_bonus.c
+BONUS_SRCS := checker_bonus.c \
+			  ft_calloc_bonus.c \
+			  ft_context_utils_bonus.c \
+			  ft_machine_utils_bonus.c \
+			  ft_parser_bonus.c \
+			  ft_stack_utils_bonus.c \
+			  ft_validator_bonus.c \
+			  get_next_line_bonus.c \
+			  get_next_line_utils_bonus.c \
+			  swap_ops_bonus.c \
+			  push_ops_bonus.c \
+			  reverse_rotations_ops_bonus.c \
+			  rotations_ops_bonus.c \
+			  ft_machine_func_bonus.c
 
 OBJS     := $(SRCS:.c=.o)
 BONUS_OBJS := $(BONUS_SRCS:.c=.o)

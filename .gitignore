@@ -1,7 +1,0 @@
-tools/*
-.vscode
-tests/*
-push_swap
-*.o
-*.txt
-checker_linux
