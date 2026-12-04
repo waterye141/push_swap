@@ -167,7 +167,7 @@ The subject fixes the regimes; this is what we run in each one.
 
 ## Data Structure
 
-`TODO: Talk more about the data structure`
+When we usually think of a stack, the first thing that comes out to mind is using an array or a singly linked list where you insert the new element as the new head, but since we can look into the last element and rotate to become the head, that is more like a stack-like data structure than an actual stack. Given this flexibility we thought that using a doubly circular linked list would be a really great choice for this purpose because `rra` is one assignement away, instead of having to store the tail pointer seperately and update it each time the tail changes, we can safely assume that `head->prev` is always going to be the tail of the stack and only think about the head, that accurately resembles how we would think about a stack but with the twist of push_swap it becomes much more convinient when its a circular data structure.
 
 ---
 
@@ -208,7 +208,7 @@ ARG=$(shuf -i 0-9999 -n 100 | tr '\n' ' '); ./push_swap $ARG | ./checker_linux $
 valgrind --leak-check=full ./push_swap $ARG > /dev/null
 ```
 
-Edge cases we tested: no argument, a single value, already sorted input, reverse-sorted input, negative values, `INT_MIN` / `INT_MAX`, values outside the integer range, duplicates, non-numeric arguments, empty-string arguments, and every strategy flag on each of those. `[TODO: adjust to what you really tested.]`
+Edge cases we tested: no argument, a single value, already sorted input, reverse-sorted input, negative values, `INT_MIN` / `INT_MAX`, values outside the integer range, duplicates, non-numeric arguments, empty-string arguments, and every strategy flag on each of those. 
 
 ---
 
@@ -274,16 +274,21 @@ OK
 We have agreed on strict rules when working on this project to guarantee a good organized output from both of us:
 
 - A branch for each feature to minimize merge conflicts.
-- Compile the code with `-fsanitize=adderss,undefined` to catch erros early on.
+- Compile the code with `-fsanitize=adderss,undefined` to catch errors early on.
 - The use of fixed width integer types `stdint` to ensure portability and code readability.
+- The use of Google Sheets to track project's progress.
+- Clear commits divided into categories to make it easy to explain what happened in the commit.
 
 ## Resources
 
 ### References
 
+- [Big O CheatSheet](https://www.bigocheatsheet.com/) - Understand the difference between complexities of various algorithms.
+- The Algorithm Design Manual by Steven S. Skiena.
 - [Sorting algorithm — Wikipedia](https://en.wikipedia.org/wiki/Sorting_algorithm)
 - [Stack (abstract data type) — Wikipedia](https://en.wikipedia.org/wiki/Stack_(abstract_data_type))
-- `[TODO: add the articles, tutorials and visualizers you actually used.]`
+- [Push Swap Visualizer](https://push-swap-visualizer.netlify.app/) by `idouiri`.
+- [GeeksForGeeks](https://www.geeksforgeeks.org/) - To understand various concepts and theory.
 
 ### Use of AI
 
