@@ -173,25 +173,18 @@ When we usually think of a stack, the first thing that comes out to mind is usin
 
 ## Performance
 
-Measured with the provided checker, averaged over `[TODO: N]` random runs.
+Measured with the provided checker, averaged over `100` random runs using `shuf`.
 
-| Input | Strategy | Avg. ops | Min | Max | Target |
-|-------|----------|----------|-----|-----|--------|
-| 100 random | simple | `[TODO]` | `[TODO]` | `[TODO]` | – |
-| 100 random | medium | `[TODO]` | `[TODO]` | `[TODO]` | – |
-| 100 random | complex | `[TODO]` | `[TODO]` | `[TODO]` | – |
-| 100 random | **adaptive** | `[TODO]` | `[TODO]` | `[TODO]` | < 700 (excellent) |
-| 500 random | simple | `[TODO]` | `[TODO]` | `[TODO]` | – |
-| 500 random | medium | `[TODO]` | `[TODO]` | `[TODO]` | – |
-| 500 random | complex | `[TODO]` | `[TODO]` | `[TODO]` | – |
-| 500 random | **adaptive** | `[TODO]` | `[TODO]` | `[TODO]` | < 5500 (excellent) |
-
-Subject thresholds for reference:
-
-| Size | Pass | Good | Excellent |
-|------|------|------|-----------|
-| 100 | < 2000 | < 1500 | < 700 |
-| 500 | < 12000 | < 8000 | < 5500 |
+| Input | Strategy | Avg. ops | Min | Max |
+|-------|----------|----------|-----|-----|
+| 100 random | simple | `1426` | `1315` | `1538` |
+| 100 random | medium | `678` | `639` | `718` |
+| 100 random | complex | `748` | `746` | `749` |
+| 100 random | **adaptive** | `701` | `655` | `748` |
+| 500 random | simple | `32426` | `31314` | `32560` |
+| 500 random | medium | `5417` | `5249` | `5585` |
+| 500 random | complex | `4888` | `4887` | `4890` |
+| 100 random | **adaptive** | `5140` | `4890` | `5502` |
 
 ---
 
@@ -213,8 +206,6 @@ Edge cases we tested: no argument, a single value, already sorted input, reverse
 ---
 
 ## Team contributions
-
-TODO: Each one should write about their contributions 
 
 Both learners reviewed all the code and can explain any part of it. `[TODO: add anything about how you split and reviewed the work.]`
 
