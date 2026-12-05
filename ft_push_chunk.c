@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:12:16 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/03 18:08:54 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/05 12:23:46 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,16 +32,16 @@ static int32_t	ft_rotation_cost(ssize_t da, ssize_t db)
 	return (abs_a + abs_b);
 }
 
-static void	ft_evaluate_candidate(t_machine *m, size_t i, t_candidate *best)
+static void	ft_evaluate_candidate(t_machine *machine, size_t i, t_candidate *best)
 {
 	size_t	target_a;
 	ssize_t	da;
 	ssize_t	db;
 	int32_t	cost;
 
-	target_a = ft_target(m->a, ft_stack_at(m->b, i)->value, 0);
-	da = ft_distance(target_a, m->a->size);
-	db = ft_distance(i, m->b->size);
+	target_a = ft_target(machine->a, ft_stack_at(machine->b, i)->value, 0);
+	da = ft_distance(target_a, machine->a->size);
+	db = ft_distance(i, machine->b->size);
 	cost = ft_rotation_cost(da, db);
 	if (cost < best->best_cost)
 	{
@@ -52,50 +52,50 @@ static void	ft_evaluate_candidate(t_machine *m, size_t i, t_candidate *best)
 	}
 }
 
-static void	ft_find_cheapest(t_machine *m, t_candidate *best)
+static void	ft_find_cheapest(t_machine *machine, t_candidate *best)
 {
 	size_t	i;
 
 	best->best_cost = INT32_MAX;
 	i = 0;
-	while (i < m->b->size)
+	while (i < machine->b->size)
 	{
-		ft_evaluate_candidate(m, i, best);
+		ft_evaluate_candidate(machine, i, best);
 		i++;
 	}
 }
 
-void	ft_pull_back(t_machine *m)
+void	ft_pull_back(t_machine *machine)
 {
 	t_candidate	best;
 
-	while (m->b->size > 0)
+	while (machine->b->size > 0)
 	{
-		ft_find_cheapest(m, &best);
-		ft_apply_rot(m, best.best_da, best.best_db);
-		ft_machine_apply(m, PA);
+		ft_find_cheapest(machine, &best);
+		ft_apply_rot(machine, best.best_da, best.best_db);
+		ft_machine_apply(machine, PA);
 	}
 }
 
-uint8_t	ft_push_chunk(t_machine *m, int32_t lo, int32_t hi)
+uint8_t	ft_push_chunk(t_machine *machine, int32_t lo, int32_t hi)
 {
 	size_t	scan;
 	int32_t	value;
 	int32_t	mid;
 
-	scan = m->a->size;
+	scan = machine->a->size;
 	mid = lo + (hi - lo) / 2;
 	while (scan--)
 	{
-		value = m->a->head->value;
+		value = machine->a->head->value;
 		if (value >= lo && value < hi)
 		{
-			ft_machine_apply(m, PB);
+			ft_machine_apply(machine, PB);
 			if (value < mid)
-				ft_machine_apply(m, RB);
+				ft_machine_apply(machine, RB);
 		}
 		else
-			ft_machine_apply(m, RA);
+			ft_machine_apply(machine, RA);
 	}
 	return (1);
 }
