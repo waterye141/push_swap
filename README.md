@@ -114,25 +114,26 @@ Disorder is measured **before any move**, as the ratio of inversions to total pa
 
 ### 1. Simple — O(n²) : `Selection style sorting`
 
-**Principle.** `Repeatedly find the minimum of stack a, bring it to the top using the shortest of ra/rra, push it to b with pb. Once a is empty, push everything back with pa.`
+### 1. Simple — O(n²) : Selection style sorting
+**Principle:** Repeatedly find the minimum of stack A, bring it to the top using the shortest of `ra`/`rra`, push it to B with `pb`. Once A is empty, push everything back with `pa`.
 
-**Why it is O(n²) in operations.** Each of the n extractions needs at most ⌊n/2⌋ rotations (shortest direction) plus one `pb`, then n `pa` at the end:
+**Why it is O(n²) in operations:** Each of the n extractions needs at most ⌊n/2⌋ rotations (shortest direction) plus one `pb`, then n `pa` at the end: `ops ≤ n · (n/2 + 1) + n = O(n²)`.
 
-```
-ops ≤ n · (n/2 + 1) + n = O(n²)
-```
+**Why we kept it:** It is easy to reason about, deterministic, and efficient on very small inputs (2–5 elements) where the overhead of the other strategies is not worth it.
 
-**Why we kept it.** It is easy to reason about, deterministic, and efficient on very small inputs (2–10 elements) where the overhead of the other complex strategies is not worth it.
 
-### 2. Medium — O(n√n) : `Chunk-based sorting`
+### 2. Medium — O(n√n) : Chunk-based sorting
 
-**Principle.** `TODO (albaz): Explain the principle of chunk sort after you explain in depth to me`
+**Principle:** 
 
-1. Split ranks into `k ≈ √n` chunks of consecutive ranks.
-2. Push to `b` chunk by chunk (smallest chunk first). Inside a chunk, elements of the lower half are rotated toward the bottom of `b`, so `b` stays *roughly* ordered.
-3. Rebuild `a` by repeatedly bringing the **largest** remaining rank of `b` to the top (shortest of `rb`/`rrb`) and pushing it with `pa`.
+1. Split the normalized ranks into `k` chunks of consecutive ranges.
+2. Push to `b` chunk by chunk (smallest chunk first). Inside a chunk, elements of the lower half are rotated toward the bottom of `b` (`rb`), so `b` stays roughly ordered in descending chunks.
+3. Rebuild `a` by repeatedly finding the cheapest element in `b` to push back. The algorithm calculates the shortest combination of rotations (including combined `rr`/`rrr`) to bring the target position in `a` and the target element in `b` to the top, then pushes (`pa`).
+4. Finally, align the minimum element to the top of `a`.
 
-`TODO: Add explanation about the √n/2 optimization`
+**The √n/2 optimization:** 
+
+Theoretically, using exactly `k = √n` chunks minimizes the mathematical sum of push and pull operations. However, in practice, the constant factors of the operations differ (e.g., scanning A during the push phase vs. calculating costs during the pull phase). By setting `k ≈ √n / 2`, we reduce the number of chunks, which increases the chunk size. This empirically yields a better balance for the 42 evaluator's test cases, reducing the total number of rotations by minimizing the overhead of the pull-back cost calculations and leveraging combined rotations more effectively.
 
 **Why it is O(n√n) in operations.**
 
@@ -224,6 +225,14 @@ Edge cases we tested: no argument, a single value, already sorted input, reverse
 - Merging all four strategies.
 - Testing edge cases.
 - Implementing the checker program.
+
+`albaz` 's contribution:
+- Implementing the input parser.
+- Implementing the simple sorting strategy.
+- Implementing the medium sorting strategy.
+- Testing edge cases and validating algorithm behavior.
+- Resolving merge conflicts during integration.
+- Identifying and fixing norm-related issues to ensure compliance with 42's coding standards.
 
 ---
 
