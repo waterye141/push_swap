@@ -7,7 +7,7 @@
 In this project we were required to work on sorting two stacks using a limited set of instructions, that posed quite a challenge because
 you can't just apply classcial sorting algorithms here and move on, because the project challenges you into a constrained stack-like data structure
 and the *Push_Swap Language*. The key detail we have personally looked into is that these push swap operations simulate an approximation of how can we 
-calculate the cost of real world hardware operations and we have learned more about algorithmic complexity.
+calculate the cost of real world hardware operations thus we have learned more about algorithmic complexity in a more simple yet effective way.
 
 ### Allowed operations
 
@@ -103,14 +103,14 @@ Error
 
 ## Algorithms
 
-All strategies work on the same internal representation: before sorting, values are **normalized to ranks** `0 … n-1` (index in the sorted order). This keeps comparisons trivial and makes bit-based and range-based strategies possible regardless of the original values (negatives included).
+All strategies work on the same internal representation: before sorting, values are **normalized to ranks** `0 … n-1` (index in the sorted order using Radix and counting sort). This keeps comparisons trivial and makes bit-based and range-based strategies possible regardless of the original values (negatives included).
 
 ### Disorder metric
 
 Disorder is measured **before any move**, as the ratio of inversions to total pairs:
 
 - `0` → already sorted, `1` → sorted in reverse order.
-- Computation is O(n²) CPU time, O(1) extra space. It does not generate any Push_swap operation, so it does not affect the operation count.
+- Computation is O(n²) CPU time.
 
 ### 1. Simple — O(n²) : `Selection style sorting`
 
@@ -122,7 +122,7 @@ Disorder is measured **before any move**, as the ratio of inversions to total pa
 ops ≤ n · (n/2 + 1) + n = O(n²)
 ```
 
-**Why we kept it.** It is easy to reason about, deterministic, and efficient on very small inputs (2–5 elements) where the overhead of the other strategies is not worth it.
+**Why we kept it.** It is easy to reason about, deterministic, and efficient on very small inputs (2–10 elements) where the overhead of the other complex strategies is not worth it.
 
 ### 2. Medium — O(n√n) : `Chunk-based sorting`
 
@@ -141,6 +141,14 @@ ops ≤ n · (n/2 + 1) + n = O(n²)
 
 ### 3. Complex — O(n log n) : `Three Way Quicksort`
 
+**Principle:** Split the stacks into three partitions (MAX, MID, MIN), and then use recursion until each partition is sorted (Base case: a partition that is empty or has one elemenent is considered sorted)
+
+1. Split the two stack into four locations leverage the fact that we can take a peek at the tail of the stack (TOP_A, BOTTOM_A, TOP_B, BOTTOM_B).
+2. Start at TOP_A where all numbers are located and then put each number to the partition it belongs to by mutating the stacks (e.g. MID.lo == 33 and the current number I am looking at is 35, we move the number to the location of the MID partition)
+3. Once all numbers are divided on their respective partition, we start by sorting the MAX partition to ensure that it will be put first into stack A. And then we do the same for the rest of the partitions using recursion.
+4. Once the partition size is 0 or 1, we push the number to TOP_A assuming the rest of the recursion calls have put the numbers in order.
+
+**Note:** The partitioning is only logical and does not create new stacks, it only moves nodes according to the requirement put by the partitioning. 
 
 **Why we chose it.** The number of operations is nearly independent of the input order (stable, predictable), which makes it a safe choice for highly disordered stacks.
 
@@ -207,7 +215,15 @@ Edge cases we tested: no argument, a single value, already sorted input, reverse
 
 ## Team contributions
 
-Both learners reviewed all the code and can explain any part of it. `[TODO: add anything about how you split and reviewed the work.]`
+`aboughad`'s contribution:
+- Testing effective sorting strategies using Python to simulate the same constraints enforced by the subject to choose effecient algorithms based on real data.
+- Duplicate integer checking and validation implementation.
+- Disorder calculation
+- Implementing the data structure and stack operations.
+- Implementing the complex and adaptive sorting strategy. 
+- Merging all four strategies.
+- Testing edge cases.
+- Implementing the checker program.
 
 ---
 
@@ -288,6 +304,7 @@ AI tools were used for:
 - **Testing algorithms:** simulating various sorting algorithms to see which one is more effecient for each complexity class.
 - **Understanding concepts:** explaining the inversion-based disorder metric and the intuition behind chunk and radix strategies.
 - **Test ideas:** brainstorming edge cases and writing a shell script to generate random inputs and run the checker.
-- **README:** proofreading and structuring this document.
+- **README:** proofreading and structuring this README.
 
 AI was **not** used to write the core algorithms. All generated suggestions were reviewed, tested and discussed between both learners, and we can explain every part of the code.
+

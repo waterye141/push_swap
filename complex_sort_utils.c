@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:34:50 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/03 16:10:22 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/05 11:10:45 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int32_t	loc_value(t_machine *machine, t_loc loc)
 	return (machine->b->head->prev->value);
 }
 
-static int8_t	is_in_a(t_loc loc)
+static uint8_t	is_in_a(t_loc loc)
 {
 	return (loc == TOP_A || loc == BOTTOM_A);
 }
