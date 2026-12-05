@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:12:16 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/05 12:23:46 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/05 12:25:52 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ static int32_t	ft_rotation_cost(ssize_t da, ssize_t db)
 	return (abs_a + abs_b);
 }
 
-static void	ft_evaluate_candidate(t_machine *machine, size_t i, t_candidate *best)
+static void	ft_evaluate_candidate(t_machine *machine, size_t i,
+		t_candidate *best)
 {
 	size_t	target_a;
 	ssize_t	da;
