@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:37:24 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/07 11:18:24 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/07 11:44:03 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,12 +98,12 @@ int	main(int ac, const char **av)
 	machine = ft_calloc(1, sizeof(t_machine));
 	ctx = ft_calloc(1, sizeof(t_context));
 	stack_b = ft_calloc(1, sizeof(t_stack));
-	if (ac < 2)
+	if (ac < 2 || !machine || !ctx || !stack_b)
 		return (free_all(NULL, &stack_b, ctx, machine), 0);
 	if (!init_context(ctx) || !ft_parser(++av, ac, ctx) || !ft_validator(ctx))
 	{
 		write(2, "Error\n", 6);
-		free_all(NULL, NULL, ctx, machine);
+		free_all(NULL, &stack_b, ctx, machine);
 		exit(EXIT_FAILURE);
 	}
 	stack_a = stack_init(ctx);
