@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/07 10:40:42 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:42:47 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,9 @@ static void	strat_selector(t_machine *machine, t_context *ctx)
 		ft_bench(ctx->strategy, machine->stats);
 		return ;
 	}
-	if (ctx->strategy == SIMPLE)
+	else if (ctx->size <= 3)
+		ft_sort_three(machine);
+	else if (ctx->strategy == SIMPLE)
 		ft_simple_sort(machine);
 	else if (ctx->strategy == MEDIUM)
 		ft_medium_sort(machine);
