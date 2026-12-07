@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/04 14:37:40 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:25:54 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -205,5 +205,6 @@ void				display_disorder(float disorder);
 void				display_adaptive(t_stats stats);
 void				display_strat(t_strat strat, t_stats stats);
 void				display_op_count(t_stats stats);
+void				ft_ops(t_stats stats);
 
 #endif

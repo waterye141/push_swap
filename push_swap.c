@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/04 14:49:27 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:26:46 by albaz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ static void	strat_selector(t_machine *machine, t_context *ctx)
 		complex_sort(machine);
 	else
 		adaptive_sort(machine, ctx);
-	ft_print_ops(&machine->stats);
 	if (ctx->has_bench)
 		ft_bench(ctx->strategy, machine->stats);
 }
@@ -61,7 +60,7 @@ int	main(int ac, const char **av)
 	ctx = ft_calloc(1, sizeof(t_context));
 	machine = ft_calloc(1, sizeof(t_machine));
 	stack_b = ft_calloc(1, sizeof(t_stack));
-	if (!ctx || !machine)
+	if (!ctx || !machine || !stack_b)
 		return (1);
 	if (ft_init_context(ctx) && ft_parser(++av, ac, ctx) && ft_validator(ctx)
 		&& ft_normalizer(ctx->arr, &ctx->rank, ctx->size))
