@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:10:53 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/07 10:22:37 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/07 10:47:48 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
 		{
 			if (!ft_parse_token(&av[i], out))
 				return (0);
-			if (*av[i] == ' ')
+			else if (*av[i] == ' ')
 				av[i]++;
 		}
 		i++;
