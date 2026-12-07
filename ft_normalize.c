@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:25:34 by albaz             #+#    #+#             */
-/*   Updated: 2026/11/27 17:18:29 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/07 14:26:43 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,7 @@ uint8_t	ft_normalizer(const int32_t *arr, uint32_t **ranked, size_t size)
 		shift += 11;
 	}
 	if (!ft_assign_ranks(src, ranked, size))
-		return (0);
+		return (free(base), 0);
 	free(base);
 	return (1);
 }

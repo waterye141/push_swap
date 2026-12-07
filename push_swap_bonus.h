@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/04 14:13:17 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/07 14:34:41 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,8 @@ t_stack				*stack_init(t_context *ctx);
 void				push_stack(t_stack **stack, t_node *node);
 t_node				*pop_stack(t_stack **stack);
 void				free_stack(t_stack **t_stack);
+void				free_all(t_stack **a, t_stack **b, t_context *ctx,
+						t_machine *machine);
 
 // swap operations
 uint8_t				swap_a(t_stack **stack_a);

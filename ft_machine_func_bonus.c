@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:02:23 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/04 14:04:17 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/07 14:33:30 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,11 @@
 uint8_t	ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
 		t_context *ctx)
 {
+	if (!a)
+	{
+		free_all(&a, &b, ctx, machine);
+		exit(EXIT_FAILURE);
+	}
 	machine->a = a;
 	machine->b = b;
 	machine->input = ctx->arr;

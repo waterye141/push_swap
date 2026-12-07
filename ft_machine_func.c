@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:59:03 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/03 18:09:23 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/07 14:22:37 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ static uint8_t	is_effective(t_machine *machine, t_op op)
 uint8_t	ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
 		t_context *ctx)
 {
+	if (!a)
+		return (0);
 	machine->a = a;
 	machine->b = b;
 	machine->input = ctx->arr;
