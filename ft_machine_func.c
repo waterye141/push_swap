@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:59:03 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/07 14:22:37 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:21:28 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ uint8_t	ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
 	machine->input = ctx->arr;
 	machine->input_size = ctx->size;
 	if (!ft_init_stats(&machine->stats, ctx))
-		return (0);
+		return (free_all(&a, &b, ctx, machine), 0);
 	return (1);
 }
 
