@@ -6,21 +6,16 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:16:12 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/03 16:20:01 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/07 11:02:33 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_putnbr_fd(int n, int fd)
+void	ft_putnbr_fd(int64_t n, int fd)
 {
-	int32_t	number;
+	int8_t	digit;
 
-	if (n == -2147483648)
-	{
-		write(2, "-2147483648", fd);
-		return ;
-	}
 	if (n < 0)
 	{
 		write(1, "-", fd);
@@ -28,14 +23,19 @@ void	ft_putnbr_fd(int n, int fd)
 	}
 	if (n / 10)
 		ft_putnbr_fd(n / 10, fd);
-	number = n % 10 + '0';
-	write(2, &number, 1);
+	digit = n % 10 + '0';
+	write(2, &digit, 1);
 }
 
-void	display_disorder(float disorder)
+void	display_disorder(double disorder)
 {
 	int32_t	scaled;
 
+	if (disorder == 0.0f)
+	{
+		write(1, "0.00%\n", 6);
+		return ;
+	}
 	scaled = (int32_t)(disorder * 10000.0f);
 	ft_putnbr_fd(scaled / 100, 2);
 	write(2, ".", 1);

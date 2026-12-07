@@ -6,7 +6,7 @@
 /*   By: aboughad <aboughad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:32:52 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/07 10:57:32 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/07 11:10:43 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ float	ft_compute_disorder(t_context *ctx)
 	total_pairs = 0;
 	mistakes = 0;
 	i = 0;
-	while (ctx->size > 1 && i < ctx->size - 1)
+	while (i < ctx->size - 1)
 	{
 		j = i + 1;
 		while (j < ctx->size)
@@ -34,5 +34,7 @@ float	ft_compute_disorder(t_context *ctx)
 		}
 		i++;
 	}
-	return ((double)mistakes / total_pairs);
+	if (total_pairs == 0)
+		return (0.0f);
+	return (mistakes / total_pairs);
 }

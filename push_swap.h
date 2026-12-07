@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/07 10:25:54 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/07 11:16:10 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,6 @@
 # include <stdint.h>
 # include <stdlib.h>
 # include <unistd.h>
-
-typedef uint64_t __attribute__((may_alias, aligned(1)))	t_u64;
 
 # ifndef SPLIT_MAX_PCT
 #  define SPLIT_MAX_PCT 63
@@ -200,8 +198,8 @@ void				ft_apply_simple(t_machine *machine);
 
 // benchmarking
 void				ft_bench(t_strat strat, t_stats stats);
-void				ft_putnbr_fd(int n, int fd);
-void				display_disorder(float disorder);
+void				ft_putnbr_fd(int64_t n, int fd);
+void				display_disorder(double disorder);
 void				display_adaptive(t_stats stats);
 void				display_strat(t_strat strat, t_stats stats);
 void				display_op_count(t_stats stats);

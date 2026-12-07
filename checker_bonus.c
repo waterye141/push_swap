@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:37:24 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/04 14:13:32 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/07 11:18:24 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,10 +95,11 @@ int	main(int ac, const char **av)
 	t_stack		*stack_b;
 	t_machine	*machine;
 
-	if (ac < 2)
-		return (0);
 	machine = ft_calloc(1, sizeof(t_machine));
 	ctx = ft_calloc(1, sizeof(t_context));
+	stack_b = ft_calloc(1, sizeof(t_stack));
+	if (ac < 2)
+		return (free_all(NULL, &stack_b, ctx, machine), 0);
 	if (!init_context(ctx) || !ft_parser(++av, ac, ctx) || !ft_validator(ctx))
 	{
 		write(2, "Error\n", 6);
@@ -106,7 +107,6 @@ int	main(int ac, const char **av)
 		exit(EXIT_FAILURE);
 	}
 	stack_a = stack_init(ctx);
-	stack_b = ft_calloc(1, sizeof(t_stack));
 	ft_init_machine(machine, stack_a, stack_b, ctx);
 	check_exec(machine, ctx);
 	if (!ft_machine_is_sorted(machine))
