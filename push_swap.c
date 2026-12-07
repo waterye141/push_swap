@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/07 10:26:46 by albaz            ###   ########.fr       */
+/*   Updated: 2026/12/07 10:40:42 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,10 @@ void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
 static void	strat_selector(t_machine *machine, t_context *ctx)
 {
 	if (ft_machine_is_sorted(machine))
+	{
+		ft_bench(ctx->strategy, machine->stats);
 		return ;
+	}
 	if (ctx->strategy == SIMPLE)
 		ft_simple_sort(machine);
 	else if (ctx->strategy == MEDIUM)
@@ -44,6 +47,7 @@ static void	strat_selector(t_machine *machine, t_context *ctx)
 		complex_sort(machine);
 	else
 		adaptive_sort(machine, ctx);
+	ft_print_ops(&machine->stats);
 	if (ctx->has_bench)
 		ft_bench(ctx->strategy, machine->stats);
 }
@@ -61,7 +65,7 @@ int	main(int ac, const char **av)
 	machine = ft_calloc(1, sizeof(t_machine));
 	stack_b = ft_calloc(1, sizeof(t_stack));
 	if (!ctx || !machine || !stack_b)
-		return (1);
+		return (free_all(NULL, &stack_b, ctx, machine), 1);
 	if (ft_init_context(ctx) && ft_parser(++av, ac, ctx) && ft_validator(ctx)
 		&& ft_normalizer(ctx->arr, &ctx->rank, ctx->size))
 	{
