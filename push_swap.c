@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/08 14:14:40 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:45:28 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ void	free_all(t_context *ctx, t_machine *machine)
 	}
 	if (machine)
 	{
-		free(machine->stats.ops);
 		free_stack(&machine->a);
 		free_stack(&machine->b);
 		free(machine);

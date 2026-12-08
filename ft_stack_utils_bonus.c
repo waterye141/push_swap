@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:53:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/03 13:33:35 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:52:13 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	free_stack(t_stack **stack)
 {
 	t_node	*node;
 
-	if (*stack)
+	if (stack && *stack)
 	{
 		while ((*stack)->size)
 		{
@@ -26,6 +26,7 @@ void	free_stack(t_stack **stack)
 			(*stack)->size--;
 		}
 		free(*stack);
+		*stack = NULL;
 	}
 }
 
@@ -86,12 +87,15 @@ t_stack	*stack_init(t_context *ctx)
 	stack_a = malloc(sizeof(t_stack));
 	if (!stack_a)
 		return (NULL);
-	stack_a->head = NULL;
-	stack_a->size = 0;
 	size = ctx->size;
 	while (size)
 	{
 		node = ft_lstnew(ctx->arr[--size]);
+		if (!node)
+		{
+			free_stack(&stack_a);
+			return (NULL);
+		}
 		push_stack(&stack_a, node);
 	}
 	return (stack_a);

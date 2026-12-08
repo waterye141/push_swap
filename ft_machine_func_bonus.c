@@ -6,22 +6,18 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:02:23 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/07 14:33:30 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:45:05 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap_bonus.h"
 
-uint8_t	ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
-		t_context *ctx)
+uint8_t	ft_init_machine(t_machine *machine, t_context *ctx)
 {
-	if (!a)
-	{
-		free_all(&a, &b, ctx, machine);
+	machine->a = stack_init(ctx);
+	machine->b = ft_calloc(1, sizeof(t_stack));
+	if (!machine->a || !machine->b)
 		exit(EXIT_FAILURE);
-	}
-	machine->a = a;
-	machine->b = b;
 	machine->input = ctx->arr;
 	machine->input_size = ctx->size;
 	return (1);

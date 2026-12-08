@@ -6,14 +6,13 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:37:24 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/07 14:34:56 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:46:48 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap_bonus.h"
 
-void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
-		t_machine *machine)
+void	free_all(t_context *ctx, t_machine *machine)
 {
 	if (ctx)
 	{
@@ -21,12 +20,12 @@ void	free_all(t_stack **stack_a, t_stack **stack_b, t_context *ctx,
 		free(ctx->rank);
 		free(ctx);
 	}
-	if (stack_a && *stack_a)
-		free_stack(stack_a);
-	if (stack_b && *stack_b)
-		free_stack(stack_b);
 	if (machine)
+	{
+		free_stack(&machine->a);
+		free_stack(&machine->b);
 		free(machine);
+	}
 }
 
 static uint8_t	ft_strcmp(const char *s1, const char *s2)
@@ -78,7 +77,7 @@ static void	check_exec(t_machine *machine, t_context *ctx)
 		if (!exec_instruct(instruct, machine))
 		{
 			free(instruct);
-			free_all(&machine->a, &machine->b, ctx, machine);
+			free_all(ctx, machine);
 			write(2, "Error\n", 6);
 			exit(EXIT_FAILURE);
 		}
@@ -91,28 +90,24 @@ static void	check_exec(t_machine *machine, t_context *ctx)
 int	main(int ac, const char **av)
 {
 	t_context	*ctx;
-	t_stack		*stack_a;
-	t_stack		*stack_b;
 	t_machine	*machine;
 
 	machine = ft_calloc(1, sizeof(t_machine));
 	ctx = ft_calloc(1, sizeof(t_context));
-	stack_b = ft_calloc(1, sizeof(t_stack));
-	if (ac < 2 || !machine || !ctx || !stack_b)
-		return (free_all(NULL, &stack_b, ctx, machine), 0);
-	if (!init_context(ctx) || !ft_parser(++av, ac, ctx) || !ft_validator(ctx))
+	if (ac < 2)
+		return (0);
+	if (!init_context(ctx) || !ft_parser(++av, ac, ctx)
+		|| !ft_validator(ctx) || !ft_init_machine(machine, ctx))
 	{
 		write(2, "Error\n", 6);
-		free_all(NULL, &stack_b, ctx, machine);
+		free_all(ctx, machine);
 		exit(EXIT_FAILURE);
 	}
-	stack_a = stack_init(ctx);
-	ft_init_machine(machine, stack_a, stack_b, ctx);
 	check_exec(machine, ctx);
 	if (!ft_machine_is_sorted(machine))
 		write(1, "KO\n", 3);
 	else
 		write(1, "OK\n", 3);
-	free_all(&stack_a, &stack_b, ctx, machine);
+	free_all(ctx, machine);
 	exit(EXIT_SUCCESS);
 }

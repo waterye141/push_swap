@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/07 14:34:41 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:41:01 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,7 @@ t_stack				*stack_init(t_context *ctx);
 void				push_stack(t_stack **stack, t_node *node);
 t_node				*pop_stack(t_stack **stack);
 void				free_stack(t_stack **t_stack);
-void				free_all(t_stack **a, t_stack **b, t_context *ctx,
-						t_machine *machine);
+void				free_all(t_context *ctx, t_machine *machine);
 
 // swap operations
 uint8_t				swap_a(t_stack **stack_a);
@@ -98,8 +97,7 @@ uint8_t				reverse_rotate_b(t_stack **stack_b);
 uint8_t				reverse_rotate_stack(t_stack **stack_a, t_stack **stack_b);
 
 // machine functinalities
-uint8_t				ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
-						t_context *ctx);
+uint8_t				ft_init_machine(t_machine *machine, t_context *ctx);
 t_node				*ft_stack_at(t_stack *stack, size_t index);
 uint8_t				ft_machine_apply(t_machine *machine, t_op op);
 uint8_t				ft_machine_is_sorted(t_machine *machine);
