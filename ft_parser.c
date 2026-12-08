@@ -6,11 +6,12 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:10:53 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/07 11:19:56 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:12:40 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdlib.h>
 
 static uint8_t	ft_atoi(const char **str, int32_t *out)
 {
@@ -110,7 +111,9 @@ uint8_t	ft_parser(const char **av, int32_t ac, t_context *out)
 		}
 		i++;
 	}
+	if (out->size == 0)
+		exit(EXIT_SUCCESS);
 	if (out->strategy == NONE)
 		out->strategy = ADAPTIVE;
-	return (out->size > 0);
+	return (1);
 }

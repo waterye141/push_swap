@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:37:24 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/08 14:46:48 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:06:51 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,10 +92,10 @@ int	main(int ac, const char **av)
 	t_context	*ctx;
 	t_machine	*machine;
 
-	machine = ft_calloc(1, sizeof(t_machine));
-	ctx = ft_calloc(1, sizeof(t_context));
 	if (ac < 2)
 		return (0);
+	machine = ft_calloc(1, sizeof(t_machine));
+	ctx = ft_calloc(1, sizeof(t_context));
 	if (!init_context(ctx) || !ft_parser(++av, ac, ctx)
 		|| !ft_validator(ctx) || !ft_init_machine(machine, ctx))
 	{
