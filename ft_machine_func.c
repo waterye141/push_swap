@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:59:03 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/07 15:21:28 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:18:43 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,18 +29,15 @@ static uint8_t	is_effective(t_machine *machine, t_op op)
 	return (machine->a->size > 1 || machine->b->size > 1);
 }
 
-uint8_t	ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
-		t_context *ctx)
+uint8_t	ft_init_machine(t_machine *machine, t_context *ctx)
 {
-	if (!a)
+	machine->a = stack_init(ctx);
+	machine->b = ft_calloc(1, sizeof(t_stack));
+	if (!machine->a || !machine->b)
 		return (0);
-	machine->a = a;
-	machine->b = b;
 	machine->input = ctx->arr;
 	machine->input_size = ctx->size;
-	if (!ft_init_stats(&machine->stats, ctx))
-		return (free_all(&a, &b, ctx, machine), 0);
-	return (1);
+	return (ft_init_stats(&machine->stats, ctx));
 }
 
 void	ft_machine_apply(t_machine *machine, t_op op)

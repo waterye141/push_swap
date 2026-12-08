@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:47:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/07 11:51:42 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:11:40 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,8 +123,7 @@ typedef struct s_candidate
 }					t_candidate;
 
 // init and stack operations
-void				free_all(t_stack **a, t_stack **b, t_context *ctx,
-						t_machine *machine);
+void				free_all(t_context *ctx, t_machine *machine);
 void				*ft_calloc(size_t nmemb, size_t size);
 float				ft_compute_disorder(t_context *ctx);
 uint8_t				ft_init_context(t_context *context);
@@ -158,8 +157,7 @@ uint8_t				reverse_rotate_b(t_stack **stack_b);
 uint8_t				reverse_rotate_stack(t_stack **stack_a, t_stack **stack_b);
 
 // machine functinalities
-uint8_t				ft_init_machine(t_machine *machine, t_stack *a, t_stack *b,
-						t_context *ctx);
+uint8_t				ft_init_machine(t_machine *machine, t_context *ctx);
 t_node				*ft_stack_at(t_stack *stack, size_t index);
 void				ft_machine_apply(t_machine *machine, t_op op);
 void				ft_machine_undo(t_machine *machine, int32_t k);
