@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:16:12 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/07 11:02:33 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:52:34 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,10 @@ void	ft_putnbr_fd(int64_t n, int fd)
 {
 	int8_t	digit;
 
-	if (n < 0)
-	{
-		write(1, "-", fd);
-		n = -n;
-	}
 	if (n / 10)
 		ft_putnbr_fd(n / 10, fd);
 	digit = n % 10 + '0';
-	write(2, &digit, 1);
+	write(fd, &digit, 1);
 }
 
 void	display_disorder(double disorder)
@@ -33,7 +28,7 @@ void	display_disorder(double disorder)
 
 	if (disorder == 0.0f)
 	{
-		write(1, "0.00%\n", 6);
+		write(2, "0.00%\n", 6);
 		return ;
 	}
 	scaled = (int32_t)(disorder * 10000.0f);

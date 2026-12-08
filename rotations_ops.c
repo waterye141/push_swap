@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:02:42 by aboughad          #+#    #+#             */
-/*   Updated: 2026/11/28 15:39:33 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:03:29 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,15 @@
 
 uint8_t	rotate_a(t_stack **stack_a)
 {
-	(*stack_a)->head = (*stack_a)->head->next;
+	if ((*stack_a)->size > 1)
+		(*stack_a)->head = (*stack_a)->head->next;
 	return (5);
 }
 
 uint8_t	rotate_b(t_stack **stack_b)
 {
-	(*stack_b)->head = (*stack_b)->head->next;
+	if ((*stack_b)->size > 1)
+		(*stack_b)->head = (*stack_b)->head->next;
 	return (6);
 }
 

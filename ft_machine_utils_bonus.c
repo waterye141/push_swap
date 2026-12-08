@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:58:48 by albaz             #+#    #+#             */
-/*   Updated: 2026/12/07 14:39:57 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:10:02 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,27 +38,8 @@ static void	ft_mutate(t_machine *machine, t_op op)
 		reverse_rotate_stack(&machine->a, &machine->b);
 }
 
-static uint8_t	is_effective(t_machine *machine, t_op op)
-{
-	if (op == PA)
-		return (machine->b->size > 0);
-	if (op == PB)
-		return (machine->a->size > 0);
-	if (op == SA)
-		return (machine->a->size > 1);
-	if (op == SB)
-		return (machine->b->size > 1);
-	if (op == RA || op == RRA)
-		return (machine->a->size > 1);
-	if (op == RB || op == RRB)
-		return (machine->b->size > 1);
-	return (machine->a->size > 1 && machine->b->size > 1);
-}
-
 uint8_t	ft_machine_apply(t_machine *machine, t_op op)
 {
-	if (!is_effective(machine, op))
-		return (1);
 	ft_mutate(machine, op);
 	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: albaz <albaz@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:53:46 by aboughad          #+#    #+#             */
-/*   Updated: 2026/12/08 14:52:13 by aboughad         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:38:53 by aboughad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ t_stack	*stack_init(t_context *ctx)
 	t_node	*node;
 	size_t	size;
 
-	stack_a = malloc(sizeof(t_stack));
+	stack_a = ft_calloc(1, sizeof(t_stack));
 	if (!stack_a)
 		return (NULL);
 	size = ctx->size;
